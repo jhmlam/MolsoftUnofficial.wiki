@@ -15,9 +15,10 @@ Given a chemical crosslink adduct e.g. [BrEtY-Cys](https://pubs.acs.org/doi/10.1
 
 `confGenBG BretyEstimate Index( BretyEstimate selection all ) 100 50.00 1. yes no no yes no yes no "diel=" + 78.5 + " maxener=" + 1000.00`
 
-A Note on vicinity
-> vicinity
->
+Notice what is changed from default are `diel = 1.0` (default: 78.5), `maxener = 1000.0` (default: 10.0) and `vicinity = 50.0` (default: 15.0). Short comments:
+
+> Vicinity
+> reducing vicinity below some level will typically not produce any new conformers.
 > maximum angular root-mean-square deviation per variable (degrees) or cartesian root-mean-square deviation per atom (Angstroms) when two structures are still considered belonging to the same conformational family in conformational stack manipulations. The type of comparison is defined by the compare command. Examples:
 >
 > compare a_//ca,c,n  # compare by Cartesian RMSD 
