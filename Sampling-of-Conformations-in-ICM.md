@@ -1,5 +1,8 @@
 ICM provides functions to sample conformations of different molecules from standard biomolecules (proteins, nucleic acids, etc) to generic chemicals. The underlying back-end for these functions are usually the [ICM Monte Carlo method](http://www.molsoft.com/man/icm-commands.html#montecarlo).
 
+# Advantage of ICM Monte Carlo
+
+
 # Applications
 ## Restrained Flexible Sampling
 We want to set up custom restraints that guide the Monte Carlo sampling of some protein conformations. For example, C-term of a protein e.g. PTH1R is known to be flexible preventing structural elucidation, but we somehow obtained a distance matrix concerning pairwise distance of each of its C-alpha. How to set up restraints to guide Monte Carlo?
