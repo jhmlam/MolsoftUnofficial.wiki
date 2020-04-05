@@ -1,2 +1,8 @@
-# erer
-ICM-Pro by Molsoft LLC is a very powerful tool in drug design and general structural bioinformatics. However, the documentation is lacking and sometimes messy in format. Here, we provide an outlook to specific topics of interest.
+# Introduction
+ICM-Pro by Molsoft LLC is a very powerful tool in drug design and general structural bioinformatics. However, the documentation is lacking and sometimes messy in format. Here, we provide a private outlook to a list of selected topics.
+
+* Sampling of Conformations in ICM
+* Standard Workouts on Every SDF tables
+* Sanitisation of Molecules
+* Proteins, Nucleic Acids and Decorations
+* 
