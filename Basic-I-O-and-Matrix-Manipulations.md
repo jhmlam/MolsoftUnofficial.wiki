@@ -10,12 +10,23 @@ So, how to do it?
 
 There are various ways to open this exercise on command lines e.g. open files > organise matrix >  operate on the matrix. After considering the fuss of compatibility on different machines, I will first skip the file opening part and supply it later.
 
-## File opening
+## Organise Matrix
+As a prior, assume we have opened the csv by mouse clicks; it displays in an Excel-like format. Now, we want to organise this matrix as a ICM Table to facilitate operations on this matrix.
+
+
+
+## Operate on Matrix
+
+
+
+## File Opening
 
 Helpful commands to open files of different formats. These can be easily checked/learnt from recording mouse-clicks.
 * PDB, OB
 * SDF
 * CSV
+CSV with header
+
 * ICB
 * ICM
 
