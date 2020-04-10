@@ -21,7 +21,6 @@ As a prior, assume we have opened the csv by mouse clicks; it displays in an Exc
 
 
 ## File Opening
-
 Helpful commands to open files of different formats. These can be easily checked/learnt from recording mouse-clicks.
 * PDB, OB
 * SDF
@@ -31,3 +30,5 @@ CSV with header
 * ICB
 * ICM
 
+## File Saving
+Again, these commands depends on machine (Linux/Windows/Mac). I only work out Linux/Windows.
