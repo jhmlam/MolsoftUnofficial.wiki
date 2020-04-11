@@ -2,7 +2,8 @@ ICM provides functions to sample conformations for a range of molecules from sta
 
 # Move without Energy Sampling
 ## Superimpose
-`superimposeSelection Nof(as_graph) > 0 ? Obj( as_graph ) : a_*.  no `
+[Superimpose by Mouse Clicks](https://www.molsoft.com/gui/protein-superposition.html) 
+> `superimposeSelection Nof(as_graph) > 0 ? Obj( as_graph ) : a_*.  no `
 
 
 
