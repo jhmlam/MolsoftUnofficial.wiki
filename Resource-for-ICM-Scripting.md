@@ -4,7 +4,7 @@ First and foremost, there is an official Molsoft video channel dedicated to basi
 [https://www.youtube.com/channel/UC92_g6Ig0KFnlXOiy5CN1Gg](https://www.youtube.com/channel/UC92_g6Ig0KFnlXOiy5CN1Gg)
 
 > Recommended Flow
-> * [Multi Template Modeling and Editing in MolSoft's ICM-Pro Software](https://www.youtube.com/watch?v=XIrLjzKQKx4)
+> * [Multi Template Modeling and Editing](https://www.youtube.com/watch?v=XIrLjzKQKx4) teaches assembly of chains without loop modelling. This is often the first step to look for when structures come as a multimer. At around 00:30:00, it also goes through interactive sequence alignment on GUI. 
 > * 
 ## Mouse Clicks
 Perhaps, the unofficial second step to learn ICM scripting. Some mouse clicks could trigger display of underlying macros in the terminal. You may want to document these for use later on.
