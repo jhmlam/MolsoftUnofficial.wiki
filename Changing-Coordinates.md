@@ -5,7 +5,11 @@ ICM provides functions to sample conformations for a range of molecules from sta
 [Superimpose by Mouse Clicks](https://www.molsoft.com/gui/protein-superposition.html) 
 > `superimposeSelection Nof(as_graph) > 0 ? Obj( as_graph ) : a_*.  no `
 
-
+## Copy Terminal Conformation
+* Build Quick Model with the C-tail by Homology
+* Homology > Make Multiple Sequence Alignment. (3 sequence: A long one containing all the parts, a short one containing model 1 for part 1 model2 for part 2)
+* Highlight on MSA result for the meeting point e.g. 2-3 residue. Right click Superimpose in MSA panel. Thread through tether.
+* Twist to ensure no collision
 
 # Advantage of ICM Monte Carlo
 We may ask how ICM Monte Carlo differs from what is done in other software package. 
