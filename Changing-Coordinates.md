@@ -4,6 +4,7 @@ ICM provides functions to sample conformations for a range of molecules from sta
 ## Superimpose
 [Superimpose by Mouse Clicks](https://www.molsoft.com/gui/protein-superposition.html) 
 > `superimposeSelection Nof(as_graph) > 0 ? Obj( as_graph ) : a_*.  no `
+> `align number a_5w0pNoT506End.PTH1R/1:535 27` Renumber a chain resid
 
 ## Copy Terminal Conformation
 * Build Quick Model with the C-tail by Homology
