@@ -10,6 +10,7 @@ ICM provides functions to sample conformations for a range of molecules from sta
 * Homology > Make Multiple Sequence Alignment. (3 sequence: A long one containing all the parts, a short one containing model 1 for part 1 model2 for part 2)
 * Highlight on MSA result for the meeting point e.g. 2-3 residue. Right click Superimpose in MSA panel. Thread through tether.
 * Twist to ensure no collision
+* Bonus: Impose distance restraint in selected places, energy sample the terminus
 
 # Advantage of ICM Monte Carlo
 We may ask how ICM Monte Carlo differs from what is done in other software package. 
