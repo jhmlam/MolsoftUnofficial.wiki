@@ -1,7 +1,9 @@
 Below I have categorised some common command lines from [Language Manual](http://www.molsoft.com/man/selection.html#as_). 
 
-# Attribute
-
+# Editing Atom Attribute
+### Residue Number
+`align number a_5w0pNoT506End.PTH1R/1:535 27` Renumber a chain resid
+### Atom Name / Coordinates
 
 
 # Selection
