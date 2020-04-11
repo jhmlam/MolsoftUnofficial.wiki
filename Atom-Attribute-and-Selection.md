@@ -1,5 +1,10 @@
 Below I have categorised some common command lines from [Language Manual](http://www.molsoft.com/man/selection.html#as_). 
 
+# Attribute
+
+
+
+# Selection
 ### Secondary Structure
 Require assignment of ss in icm object. Note tricotomy dssp. 
 
