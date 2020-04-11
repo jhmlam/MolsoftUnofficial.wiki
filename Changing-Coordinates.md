@@ -1,5 +1,11 @@
 ICM provides functions to sample conformations for a range of molecules from standard biomolecules (proteins, nucleic acids, etc) to generic chemicals. The underlying back-end for these functions are usually the [ICM Monte Carlo method](http://www.molsoft.com/man/icm-commands.html#montecarlo) or in combination with ICM Minimization method.
 
+# Basic Modelling Operations
+## Superimpose
+`superimposeSelection Nof(as_graph) > 0 ? Obj( as_graph ) : a_*.  no `
+
+
+
 # Advantage of ICM Monte Carlo
 We may ask how ICM Monte Carlo differs from what is done in other software package. 
 
