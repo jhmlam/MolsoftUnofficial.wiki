@@ -13,7 +13,7 @@ Require assignment of ss in icm object. Note tricotomy dssp.
 * `a_/SH` All helices
 * `a_/SEH` All sheets and helices
 * `a_/S_` All coils
-* ` a_/SEH&a_//ca` All helices ca in region 510 533. THese are done through `&`
+* ` a_/SEH&a_//ca&a_/510:533` All helices ca in region 510 533. These are done through `&`.
 ### Residues
 
 * terminal residues (like N-terminal, C-terminal, and DNA 5' and 3' termini ) a_/T
