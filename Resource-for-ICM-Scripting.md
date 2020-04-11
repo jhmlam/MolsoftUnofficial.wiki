@@ -1,3 +1,7 @@
+## YouTube
+First and foremost, there is an official Molsoft video channel dedicated to basic GUI operations and occasionally command line trainings. If you have no idea what ICM is, check this out first. It will help on learning with Mouse Clicks below.
+
+[https://www.youtube.com/channel/UC92_g6Ig0KFnlXOiy5CN1Gg](https://www.youtube.com/channel/UC92_g6Ig0KFnlXOiy5CN1Gg)
 ## Macro
 ICM Shell comes with pre-defined functions call "macro". They are written by master-level ICM users. There are indeed much more macros than what listed online in manual.  
 > * To list avaialble macros `ls macro`
@@ -7,3 +11,6 @@ ICM Shell comes with pre-defined functions call "macro". They are written by mas
 ## Mouse Clicks
 Some mouse clicks could trigger display of underlying macros in the terminal. You may want to document these for use later on.
 
+## Language Reference
+The online Language Reference is more detailed than what is written in packaged Help Content. 
+[http://www.molsoft.com/man/icm-commands.html](http://www.molsoft.com/man/icm-commands.html)
