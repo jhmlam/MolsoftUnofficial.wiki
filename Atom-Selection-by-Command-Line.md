@@ -1,6 +1,12 @@
 Below I have categorised some common command lines from [Language Manual](http://www.molsoft.com/man/selection.html#as_). 
 
-### Secondary Structrue
+### Secondary Structure
+Require assignment of ss in icm object. Note tricotomy dssp. 
 
-a_/S sec_struct_chars - residues with certain secondary structure (e.g. a_/SH - only helices; a_/SEH - sheets and helices; a_/S_ - only coil)
-terminal residues (like N-terminal, C-terminal, and DNA 5' and 3' termini ) a_/T
+* `a_/SH` All helices
+* `a_/SEH` All sheets and helices
+* `a_/S_` All coils
+* Example: All helices in region 510 533
+### Residues
+
+* terminal residues (like N-terminal, C-terminal, and DNA 5' and 3' termini ) a_/T
