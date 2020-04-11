@@ -6,7 +6,7 @@ First and foremost, there is an official Molsoft video channel dedicated to basi
 > Recommended Flow
 > * [Multi Template Modeling and Editing](https://www.youtube.com/watch?v=XIrLjzKQKx4) teaches assembly of chains without missing loop modelling. This is often the first step to look for when structures come as a multimer. 
 > > * 00:33:00 on interactive sequence alignment on GUI. 
-> > * 00:36:00 on imposing loop conformation by "tethering". Very useful. Briefly, given two intact aligned protein substructures (skip to 00:42:00), restraints can be placed on one substructure to force it adopting conformation of the other. 
+> > * 00:36:00 on imposing loop conformation by "thread through tether". Very useful. Briefly, given two intact protein substructures aligned with structurally close C- and N- parts (skip to 00:44:00), restraints can be placed on one substructure forcing its in-between part to adopt conformation of the aligned partnering substructure. 
 > * 
 ## Mouse Clicks
 Perhaps, the unofficial second step to learn ICM scripting. Some mouse clicks could trigger display of underlying macros in the terminal. You may want to document these for use later on.
