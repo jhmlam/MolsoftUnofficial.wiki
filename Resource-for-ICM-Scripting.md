@@ -1,13 +1,15 @@
 ## YouTube
-First and foremost, there is an official Molsoft video channel dedicated to basic GUI operations and occasionally command line trainings. If you have no idea what ICM is, check this out first. It will help on learning with Mouse Clicks below.
+First and foremost, there is an official Molsoft video channel dedicated to basic GUI operations and occasionally command line trainings. If you have no idea what ICM GUI is, check this out first. It will help on learning with Mouse Clicks below.
 
 [https://www.youtube.com/channel/UC92_g6Ig0KFnlXOiy5CN1Gg](https://www.youtube.com/channel/UC92_g6Ig0KFnlXOiy5CN1Gg)
 
 > Recommended Flow
 > * [Multi Template Modeling and Editing](https://www.youtube.com/watch?v=XIrLjzKQKx4) teaches assembly of chains without missing loop modelling. This is often the first step to look for when structures come as a multimer. 
-> > * 00:33:00 on interactive sequence alignment on GUI. 
-> > * 00:36:00 on imposing loop conformation by "thread through tether". Very useful. Skip to 00:44:00, stop at 00:48:30, No need to go through the rest. Briefly, given two intact protein substructures aligned with structurally close C- and N- parts, restraints can be placed on one substructure forcing its in-between part to adopt conformation of the aligned partnering substructure. We will do a summary on page.
-> * 
+> > * 00:00:00 on `Multimer Assembly` from template hetero/homo-dimer. 
+> > * 00:33:00 on `Interactive Sequence Alignment`. 
+> > * 00:36:00 on imposing loop conformation by `Thread Through Tether`. Very useful. Skip to 00:44:00, stop at 00:48:30, No need to go through the rest. Briefly, given two intact protein substructures aligned with structurally close C- and N- parts, restraints can be placed on one substructure forcing its in-between part to adopt conformation of the aligned partnering substructure. We will do a summary on page.
+> * [Loop Modelling](https://www.youtube.com/watch?v=UpJME46Lr2Y) teaches techniques to propose conformation(s) for a missing loop.
+> > * 00:35:00 on `Grafting`
 ## Mouse Clicks
 Perhaps, the unofficial second step to learn ICM scripting. Some mouse clicks could trigger display of underlying macros in the terminal. You may want to document these for use later on.
 
