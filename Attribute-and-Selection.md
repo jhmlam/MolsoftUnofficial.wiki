@@ -1,12 +1,15 @@
-Below I have categorised some common command lines from [Language Manual](http://www.molsoft.com/man/selection.html#as_). 
 
-# Editing Atom Attribute
+
+# Atom Attribute
 ### Residue Number
 `align number a_5w0pNoT506End.PTH1R/1:535 27` Renumber a chain resid
 ### Atom Name / Coordinates
 
 
 # Selection
+The major reference for atom selection can be found at [Language Manual](http://www.molsoft.com/man/selection.html)
+Below I have categorised some useful lines. 
+
 ### Secondary Structure
 Require assignment of ss in icm object. Note [DSSP Labels](http://www.csb.yale.edu/userguides/databases/dssp/dssp_man.html). 
 
