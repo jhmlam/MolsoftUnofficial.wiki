@@ -1,11 +1,9 @@
 
+
+There are two main types of Attribute and Selection in ICM, namely Atom and Variable. We will go through them one by one.
+
 # Atom
-## Editing Atom Attribute
-### Residue Number
-`align number a_5w0pNoT506End.PTH1R/1:535 27` Renumber a chain resid
-### Atom Name / Coordinates
-
-
+As its name suggest the unit of reference is each atom in an ICM/non-ICM object. Below we consider current object i.e. a_.
 
 ## Atom Selection
 The major reference for atom selection can be found at [Language Manual](http://www.molsoft.com/man/selection.html)
@@ -22,5 +20,14 @@ Require assignment of ss in icm object. Note [DSSP Labels](http://www.csb.yale.e
 
 * terminal residues (like N-terminal, C-terminal, and DNA 5' and 3' termini ) a_/T
 
+## Editing Atom Attribute
+With proper atom selection, we can now change selected atom attributes
+ 
+### Residue Number
+`align number a_5w0pNoT506End.PTH1R/1:535 27` Renumber a chain resid
+### Atom Name / Coordinates
+
+
 # Variable
-# Editing Variable Attribute
+## Variable selection
+## Editing Variable Attribute
