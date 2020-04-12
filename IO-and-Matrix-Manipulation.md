@@ -7,7 +7,7 @@ You are given a CSV file, you want to script with respect to data on this file. 
 
 So, how to do it?
 
-# Example
+# Matrix
 
 There are various ways to open this exercise on command lines e.g. open files > organise matrix >  operate on the matrix. After considering the fuss of compatibility on different machines, I will first skip the file opening part and supply it later.
 
@@ -19,7 +19,7 @@ As a prior, assume we have opened the csv by mouse clicks; it displays in an Exc
 ## Operate on Matrix
 
 
-
+# IO
 ## File Opening
 Helpful commands to open files of different formats. These can be easily checked/learnt from recording mouse-clicks.
 * PDB, OB
