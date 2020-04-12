@@ -19,5 +19,5 @@ Similar to DataFrames in Pandas Python, ICM can iterate on Table objects to faci
 > > * This is an extremely powerful ICM macro. Basically, what it does is that it takes `sp_Q03431_PTH1R_HUMAN` as template sequence, `a_5w0pNoT506End.PTH1R` as template model, `aln_1` as alignment between model the sequence and output a model with padded N- and/or C- terminus extended by an assigned number of residues e.g. (0,5).  
 > > * The output model topology is guaranteed valid. We may then optimise the model accordingly. 
 > > * It can also pair with other functionalities (e.g. EM density restraints) to extend model one residue per chain at a time. And of course, extended single chain models can be re-assembled and incorporate the rest of the multi-chain model.
-
+> > * Note that all phosphorylations are lost after this step
 * 
