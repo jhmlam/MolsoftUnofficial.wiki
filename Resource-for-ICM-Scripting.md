@@ -1,5 +1,5 @@
 ## YouTube
-First and foremost, there is an official Molsoft video channel dedicated to basic GUI operations and occasionally command line trainings. If you have no idea what ICM GUI is, check this out first. It will help on learning with Mouse Clicks below.
+First and foremost, there is an official Molsoft channel! It is dedicated to basic GUI operations and occasionally command line trainings. If you have no idea what ICM GUI is, check this out first. It will help on learning with Mouse Clicks below.
 
 [https://www.youtube.com/channel/UC92_g6Ig0KFnlXOiy5CN1Gg](https://www.youtube.com/channel/UC92_g6Ig0KFnlXOiy5CN1Gg)
 
