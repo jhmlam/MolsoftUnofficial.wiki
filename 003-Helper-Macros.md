@@ -12,6 +12,7 @@ Similar to DataFrames in Pandas Python, ICM can iterate on Table objects to faci
 * Residue Table `calcResTable Res( a_5w0pNoT506End.PTH1R ) a_NULL./`
 
 # Protein Modelling
+
 * Chain Extension by Sequence
 > > `delete a_mdl. & a_*.//vt*`
 `if(String( aln_1 )=="align" )s_out = "align" `
@@ -21,4 +22,7 @@ Similar to DataFrames in Pandas Python, ICM can iterate on Table objects to faci
 > > * The output model topology is guaranteed valid. We may then optimise the model accordingly. 
 > > * It can also pair with other functionalities (e.g. EM density restraints) to extend model one residue per chain at a time. And of course, extended single chain models can be re-assembled and incorporate the rest of the multi-chain model.
 > > * Note that all phosphorylations are lost after this step
-* 
+
+* Phosphorylation
+> > `mutateResidue Res( Res(as_graph) ) & a_A Trim( "sep" , all)`
+> > * One of the big kudos of ICM modelling is that it is packaged with all sorts of difficult decoration (peptide/nucleotide/sugar)
