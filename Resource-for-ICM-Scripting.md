@@ -21,6 +21,6 @@ ICM Shell comes with pre-defined functions call "macro". They are written by mas
 
 ## Language Reference
 The online Language Reference is more detailed than what is written in packaged Help Content. 
-*[Shorter Guide to ICM Macro Functionality](http://www.molsoft.com/man/users-guide.html)
-*[Longer Guide to ICM Scripting](http://www.molsoft.com/man/Reference-Guide.html)
-*[Glossary](http://www.molsoft.com/man/icm-commands.html)
+* [Shorter Guide to ICM Macro Functionality](http://www.molsoft.com/man/users-guide.html)
+* [Longer Guide to ICM Scripting](http://www.molsoft.com/man/Reference-Guide.html)
+* [Glossary](http://www.molsoft.com/man/icm-commands.html)
