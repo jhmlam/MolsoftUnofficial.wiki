@@ -1,4 +1,4 @@
-Before we proceed to the research facilities of ICM, we need to introduce on some useful macros that save life.
+Before we proceed to the research facilities of ICM, we need to introduce on some useful macros that make life easier.
 
 # Useful Tables
 Similar to DataFrames in Pandas Python, ICM can iterate on Table objects to facilitate control. Of course, they can be built from scratch assigning Parray,Sarray,Iarray, ... , some macros can avoid the tedious process. Usually, the tables were intended as a calculation of properties, but the structure/data of these tables can be reused in other calculations.
