@@ -8,7 +8,7 @@ Below I have categorised some common command lines from [Language Manual](http:/
 
 # Selection
 ### Secondary Structure
-Require assignment of ss in icm object. Note tricotomy dssp. 
+Require assignment of ss in icm object. Note [DSSP Labels](http://www.csb.yale.edu/userguides/databases/dssp/dssp_man.html). 
 
 * `a_/SH` All helices
 * `a_/SEH` All sheets and helices
