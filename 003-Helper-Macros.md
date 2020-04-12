@@ -13,7 +13,8 @@ Similar to DataFrames in Pandas Python, ICM can iterate on Table objects to faci
 
 # Protein Modelling
 * Chain Extension by Sequence
-> > `if(String( aln_1 )=="align" )s_out = "align" `
+> > `delete a_mdl. & a_*.//vt*`
+`if(String( aln_1 )=="align" )s_out = "align" `
 `if(String( aln_1 )!="align" )s_out = Name( aln_1 alignment )` 
 `buildModel1 sp_Q03431_PTH1R_HUMAN a_5w0pNoT506End.PTH1R ( no )? Obj( a_5w0pNoT506End.PTH1R ) : a_NONE. s_out 100 0 5 0 no yes { "nh3+" , "coo-" }`
 > > * This is an extremely powerful ICM macro. Basically, what it does is that it takes `sp_Q03431_PTH1R_HUMAN` as template sequence, `a_5w0pNoT506End.PTH1R` as template model, `aln_1` as alignment between model the sequence and output a model with padded N- and/or C- terminus extended by an assigned number of residues e.g. (0,5).  
