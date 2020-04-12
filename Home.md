@@ -2,4 +2,4 @@
 
 > Rene Descartes
 
-Work SMART, work FAST, work SMILE. Molsoft! 
+Work SMART, work FAST, work SMILE. Work Molsoft! 
