@@ -1,12 +1,13 @@
 
-
-# Atom Attribute
+# Atom
+## Editing Atom Attribute
 ### Residue Number
 `align number a_5w0pNoT506End.PTH1R/1:535 27` Renumber a chain resid
 ### Atom Name / Coordinates
 
 
-# Selection
+
+## Atom Selection
 The major reference for atom selection can be found at [Language Manual](http://www.molsoft.com/man/selection.html)
 Below I have categorised some useful lines. 
 
@@ -20,3 +21,6 @@ Require assignment of ss in icm object. Note [DSSP Labels](http://www.csb.yale.e
 ### Residues
 
 * terminal residues (like N-terminal, C-terminal, and DNA 5' and 3' termini ) a_/T
+
+# Variable
+# Editing Variable Attribute
