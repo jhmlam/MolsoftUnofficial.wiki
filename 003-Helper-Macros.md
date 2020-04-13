@@ -5,7 +5,7 @@ Similar to DataFrames in Pandas Python, ICM can iterate on Table objects to faci
 
 * Pairwise Distances 
 > > `calc_short_distance_table a_//ca&a_/510:533 5.0` 
-> > * Headers: []
+> > * Headers: [atom1, atom2, dist, res]
 > > * This macro calculate all nC2 pairwise distances within atom selection and only record pairs that are within `5.0` angstrom.  
 > > * Facilitate assignment of `drestraints` e.g. of a local helix `calc_short_distance_table a_//ca&a_SH/&a_/510:533 5.0` 
 
