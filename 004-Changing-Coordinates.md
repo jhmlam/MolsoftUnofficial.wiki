@@ -21,7 +21,7 @@ ICM provides functions to sample conformations for a range of molecules from sta
 We may ask how ICM Monte Carlo differs from what is done in other software package. 
 
 ## Parameters
-There are a few very important parameters to consider
+These parameters can seriously affect the behaviour of Monte Carlo. A recipe tree is provided to help selection.
 
 * Temperature determines the acceptance ratio in Monte Carlo.
 
@@ -64,7 +64,7 @@ There are a few very important parameters to consider
 * mcJump mcShake
 
 
-A recipe tree
+## Recipe tree
 * Peptide length
 > * Long peptides: mnvisits = 100
 > * Short peptides: 
