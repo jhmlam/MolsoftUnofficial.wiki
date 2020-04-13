@@ -6,7 +6,7 @@ ICM provides functions to change coordinates of a wide range of biomolecules and
 * It is by default coupled with minimisation. Minimisation could be run as a standalone.
 
 ## Recipe Tree
-Note it is advisable to reset all of these to default right after performing Monte Carlo. See below
+Note it is advisable to reset all of these to default right after performing Monte Carlo, because they are unfortunately global. See below
 
 * Computation Power
 > * nProc = 4
@@ -14,7 +14,7 @@ Note it is advisable to reset all of these to default right after performing Mon
 > * <10 residues: mnvisits = 50;mnconf = mnvisits;mncallsMC = 100000
 > * \>10 residues: mnvisits = 100;mnconf = mnvisits;mncallsMC = 5000000
 * Escape difficulty - Getting stuck could be high or low energy
-> * Not-difficult: visitsAction = "heat"
+> * Not-difficult: visitsAction = "heat";highEnergyAction = "stackjump"
 > * Difficult: visitsAction = "random";highEnergyAction = "random"
 
 
@@ -73,8 +73,6 @@ These parameters can seriously affect the behaviour of Monte Carlo. A recipe tre
 > * nProc = 4 ICM seems to detect and use multiple processor in MC. 
 
 
-## Reset to Default
-It is advisable to reset all changed parameters to default as ICM remembers.
 
 
 ## Examples of Application
