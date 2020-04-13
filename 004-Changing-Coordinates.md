@@ -17,6 +17,15 @@ Note it is advisable to reset all of these to default right after performing Mon
 > * Not-difficult: visitsAction = "heat";highEnergyAction = "stackjump"
 > * Difficult: visitsAction = "random";highEnergyAction = "random"
 
+## Debug
+There could be good sign that Parameter choices are not correct (e.g. resulting in no acceptance) if the following tables are not printed.\
+> `1     2      3   4     5    6   7    8    9        10        11   12     13    14 `\
+> `DY Visi    600  16   gln  xi3 70   -98   94   -322.04   -324.56   35   4.87 51559 `\
+> `__ __      600  32   ile BPMC ipt  ipt  ipt   -324.56   -290.80   18  65.72 51577 `\
+> `_Y Visi    600  16   gln BPMC qmm  qmt  qmm   -324.56   -323.93   41   3.78 51618 `\
+> `Info> 4 stack conformations saved to def.cnf [3 compressed] `\
+> `Info> nSteps=     74, nTrials=      80, AcceptRatio= 0.92500, `\
+> `Info> BestEnergy=    -6.01, Step     37; nCalls=    2009, eachMcVar =  1.88 `
 
 ## Parameters
 These parameters can seriously affect the behaviour of Monte Carlo. A recipe tree is provided to help selection.
