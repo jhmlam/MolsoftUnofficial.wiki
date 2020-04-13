@@ -18,7 +18,8 @@ Note it is advisable to reset all of these to default right after performing Mon
 > * Difficult: visitsAction = "random";highEnergyAction = "random"
 
 ## Debug
-There could be good sign that Parameter choices are not correct (e.g. resulting in no acceptance) if the following tables are not printed.\
+There could be good sign that Parameter choices are not correct (e.g. resulting in no acceptance) if the following tables are not printed. In this case, likely you need to tune parameters in Escape difficulty.
+
 > `1     2      3   4     5    6   7    8    9        10        11   12     13    14 `\
 > `DY Visi    600  16   gln  xi3 70   -98   94   -322.04   -324.56   35   4.87 51559 `\
 > `__ __      600  32   ile BPMC ipt  ipt  ipt   -324.56   -290.80   18  65.72 51577 `\
