@@ -26,8 +26,15 @@ There are a few very important parameters to consider
 * Temperature determines the acceptance ratio in Monte Carlo.
 
 * [Vicinity](http://molsoft.com/icm/icm-commands.html#compare) determines whether two conformers are considered within the same discrete stack conformation. e.g. a difference with RMSD = 3.0 could be consider no difference for discrete bins of 5.0. This parameter is linked to visitsAction.
-* [visitsAction](http://molsoft.com/icm/preference.html#visitsAction) determines action when one discrete stack is overvisited i.e. [mnvisits = 50](http://molsoft.com/icm/integer-shell-variables.html#mnvisits) is reached; you may consider a larger mnvisits as number of variable grows e.g. MC on a long peptide chain may require mnvisits > 300.
-
+* Actions
+> > Five types are available - "heat","stack-jump","random","cross","exit"
+> > > * "heat" - Double the simulation temperature
+> > > * "stackjump" - jump to the conformation of the least visited slot in the stack.
+> > > * "random" - randomize all free variables according to the mcJump parameter
+> > > * "exit" - exit the MC procedure
+> > > * "cross" - ???
+> > * [visitsAction](http://molsoft.com/icm/preference.html#visitsAction) determines action when one discrete stack is overvisited i.e. [mnvisits = 50](http://molsoft.com/icm/integer-shell-variables.html#mnvisits) is reached; you may consider a larger mnvisits as number of variable grows e.g. MC on a long peptide chain may require mnvisits > 300.
+> > * [highEnergyAction](http://molsoft.com/icm/preference.html#highEnergyAction)
 * mcJump mcShake
 
 
