@@ -19,7 +19,8 @@ Note it is advisable to reset all of these to default right after performing Mon
 > * Not-difficult: `visitsAction = "heat";highEnergyAction = "stackjump";temperature = 300;tempCycle = {310.,300.,2.,0.}`
 > * Difficult: `visitsAction = "random";highEnergyAction = "random";temperature = 600;tempCycle = {3000.,600.,2.,0.}`
 
-* Defaults: `mnvisits = 50;mnconf = mnvisits;mncallsMC = 1000;visitsAction = "heat";highEnergyAction = "stackjump"`
+* Defaults - Make sure to reset after performing MC
+> `mnvisits = 50;mnconf = mnvisits;mncallsMC = 1000;visitsAction = "heat";highEnergyAction = "stackjump";temperature = 300;tempCycle = {310.,300.,2.,0.}`
 
 ## Debug
 There could be good sign that Parameter choices are not correct (e.g. resulting in no acceptance) if the following tables are not printed. In this case, likely you need to tune parameters in Escape difficulty.
