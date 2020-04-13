@@ -10,12 +10,16 @@ Note it is advisable to reset all of these to default right after performing Mon
 
 * System
 > * nProc = 4;randomSeed = 2493059372
+* Unchanged
+> 
 * Peptide length - Lengths of residue
-> * <10 residues: mnvisits = 50;mnconf = mnvisits;mncallsMC = 100000
-> * \>10 residues: mnvisits = 100;mnconf = mnvisits;mncallsMC = 5000000
+> * <10 residues: `mnvisits = 50;mnconf = mnvisits;mncallsMC = 100000`
+> * \>10 residues: `mnvisits = 100;mnconf = mnvisits;mncallsMC = 5000000`
 * Escape difficulty - Getting stuck could be high or low energy
-> * Not-difficult: visitsAction = "heat";highEnergyAction = "stackjump"
-> * Difficult: visitsAction = "random";highEnergyAction = "random"
+> * Not-difficult: `visitsAction = "heat";highEnergyAction = "stackjump";temperature = 300;tempCycle = {310.,300.,2.,0.}`
+> * Difficult: `visitsAction = "random";highEnergyAction = "random";temperature = 600;tempCycle = {3000.,600.,2.,0.}`
+
+* Defaults: `mnvisits = 50;mnconf = mnvisits;mncallsMC = 1000;visitsAction = "heat";highEnergyAction = "stackjump"`
 
 ## Debug
 There could be good sign that Parameter choices are not correct (e.g. resulting in no acceptance) if the following tables are not printed. In this case, likely you need to tune parameters in Escape difficulty.
@@ -35,7 +39,7 @@ These parameters can seriously affect the behaviour of Monte Carlo. A recipe tre
 > * [temperature = 300](http://molsoft.com/icm/reals.html#temperature) determines the acceptance ratio in Monte Carlo. Higher temperature increase acceptance ratio. It  affect "heat" action below as "heat" doubles temperature. The temperature can be adjusted by a cosine schedule [tempCycle = {10000.,600.,2.,0.}](http://molsoft.com/icm/reals.html#temperature) e.g. temperature amplitude (10000,600) cosine period is 2 times longer than MC calls, so it guarantee to fall to 600 at the end of the MC.
 > > * Suggestion
 > > > * Not-difficult escape - `temperature = 300;tempCycle = {310.,300.,2.,0.}`
-> > > * Difficult escape - `temperature = 300;tempCycle = {3000.,300.,2.,0.}`
+> > > * Difficult escape - `temperature = 600;tempCycle = {3000.,600.,2.,0.}`
 
 * Iteration
 > * [mncallsMC = 1000](http://molsoft.com/icm/integer-shell-variables.html#mncallsMC) determines maximal number of function calls, including minimisation steps (capped by [mncalls=100](http://molsoft.com/icm/integer-shell-variables.html#mncalls)) and random steps (undetermined); mncallsMC is their sum thus would determine the number of random step performed. 
