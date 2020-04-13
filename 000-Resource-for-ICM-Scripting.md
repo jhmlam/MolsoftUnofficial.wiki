@@ -24,3 +24,8 @@ The online Language Reference is more detailed than what is written in packaged 
 * [Shorter Guide to ICM Macro Functionality](http://www.molsoft.com/man/users-guide.html)
 * [Longer Guide to ICM Scripting](http://www.molsoft.com/man/Reference-Guide.html)
 * [Glossary](http://www.molsoft.com/man/icm-commands.html)
+
+## Language Remarks
+These remarks usually concerns naming conventions
+* Parameters
+> * nXXXXX stands for "number of". mnXXXXX stands for "maximum number of".
