@@ -35,11 +35,13 @@ There are a few very important parameters to consider
 > > > * 15-20 residues - mncallsMC = 5000000
 
 * Discrete Conformer Stacks
-> * mnconf = 50 determines the maximum number of conformers allowable. After overflow, start replacing conformers with high energy
+> * [mnconf = 50](http://molsoft.com/icm/integer-shell-variables.html#mnconf) determines the maximum number of conformers allowable. After overflow, start replacing conformers with high energy
 > > * Suggested amount (Always)
 > > > * mnconf = mnvisits
 
-> * [Vicinity](http://molsoft.com/icm/icm-commands.html#compare) determines whether two conformers are considered within the same discrete stack conformation. e.g. a difference with RMSD = 3.0 could be consider no difference for discrete bins of 5.0. This parameter is linked to visitsAction.
+> * [vicinity = 15.0](http://molsoft.com/icm/icm-commands.html#compare) determines whether two conformers are considered within the same discrete stack conformation. e.g. a [RMS difference = 3.0](http://molsoft.com/icm/reals.html#vicinity) could be consider no difference for discrete bins of 5.0; both conformers will be placed in the same stack. This parameter is linked to visitsAction.
+> > * Suggested amount. Advisable not to change it 
+> > > * vicinity = 15.0
 
 * Actions
 > * Five types are available - "heat","stack-jump","random","cross","exit"
