@@ -31,7 +31,9 @@ There could be good sign that Parameter choices are not correct (e.g. resulting 
 ## Parameters
 These parameters can seriously affect the behaviour of Monte Carlo. A recipe tree is provided to help selection.
 
-* Temperature determines the acceptance ratio in Monte Carlo.
+* Acceptance Ratio
+> * [temperature = 300](http://molsoft.com/icm/reals.html#temperature) determines the acceptance ratio in Monte Carlo. It  affect "heat" action below as "heat" doubles temperature. The temperature can be adjusted by a cosine schedule [tempCycle = {10000.,600.,2.,0.}](http://molsoft.com/icm/reals.html#temperature) e.g. temperature amplitude (10000,600) cosine period is 2 times longer than MC calls, so it guarantee to fall to 600 at the end of the MC.
+
 
 * Iteration
 > * [mncallsMC = 1000](http://molsoft.com/icm/integer-shell-variables.html#mncallsMC) determines maximal number of function calls, including minimisation steps (capped by [mncalls=100](http://molsoft.com/icm/integer-shell-variables.html#mncalls)) and random steps (undetermined); mncallsMC is their sum thus would determine the number of random step performed. 
