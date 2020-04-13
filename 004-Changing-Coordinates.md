@@ -10,17 +10,33 @@ ICM provides functions to sample conformations for a range of molecules from sta
 > * `superimposeSelection Nof(as_graph) > 0 ? Obj( as_graph ) : a_*.  no `
 > * `align number a_5w0pNoT506End.PTH1R/1:535 27` Renumber a chain resid
 
-## Copy Terminal Conformation
+## Copy Conformation
 * Build Quick Model with the C-tail by Homology
 * Homology > Make Multiple Sequence Alignment. (3 sequence: A long one containing all the parts, a short one containing model 1 for part 1 model2 for part 2)
 * Highlight on MSA result for the meeting point e.g. 2-3 residue. Right click Superimpose in MSA panel. Thread through tether.
 * Twist to ensure no collision
 * Bonus: Impose distance restraint in selected places, energy sample the terminus
 
-# Advantage of ICM Monte Carlo
+# ICM Monte Carlo
 We may ask how ICM Monte Carlo differs from what is done in other software package. 
 
-# Applications
+## Parameters
+There are a few very important parameters to consider
+
+* Temperature determines the acceptance ratio in Monte Carlo.
+
+* [Vicinity](http://molsoft.com/icm/icm-commands.html#compare) determines whether two conformers are considered within the same discrete stack conformation. e.g. a difference with RMSD = 3.0 could be consider no difference for discrete bins of 5.0. This parameter is linked to visitsAction.
+* [visitsAction](http://molsoft.com/icm/preference.html#visitsAction) determines action when one discrete stack is overvisited i.e. [mnvisits = 50](http://molsoft.com/icm/integer-shell-variables.html#mnvisits) is reached; you may consider a larger mnvisits as number of variable grows e.g. MC on a long peptide chain may require mnvisits > 300.
+
+* mcJump mcShake
+
+
+A recipe
+* Large movement expected: High temperature, vicinity, mcShake
+* Small movement
+* Difficult escape: randomise
+
+
 ## Restrained Flexible Sampling
 We want to set up custom restraints that guide the Monte Carlo sampling of some protein conformations. For example, C-term of a protein e.g. PTH1R is known to be flexible preventing structural elucidation, but we somehow obtained a distance matrix concerning pairwise distance of each of its C-alpha. How to set up restraints to guide Monte Carlo?
 
