@@ -42,8 +42,8 @@ These parameters can seriously affect the behaviour of Monte Carlo. A recipe tre
 > > * Suggestion (Advisable not to change it, unless a different comparison method e.g. angstrom rather than default degree is used.)
 > > > * vicinity = 15.0
 
-* Actions
-> * Five types are available - "heat","stack-jump","random","cross","exit". They are short-handed as an inconsistent integer in each of the action control listed below (visitsAction, rejectAction, highEnergyAction)
+* Scenario Controls
+> * Five types are available - "heat","stack-jump","random","cross","exit". They are actions to handle scenarios listed below (visitsAction, rejectAction, highEnergyAction)
 > > * "heat" - Double temperature.
 > > * "stackjump" - jump to adopt least visited conformation in the stack.
 > > * "random" - randomize all free variables according to the mcJump parameter
