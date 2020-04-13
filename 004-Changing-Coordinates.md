@@ -1,8 +1,4 @@
-ICM provides functions to sample conformations for a range of molecules from standard biomolecules (proteins, nucleic acids, etc) to generic chemicals. The underlying back-end for these functions are usually the [ICM Monte Carlo method](http://www.molsoft.com/man/icm-commands.html#montecarlo) or in combination with ICM Minimization method.
-
-
-* Atom Attribute and Selections
-* Helper Macros
+ICM provides functions to change coordinates of a wide range of biomolecules and generic chemicals. The underlying back-end for these functions are usually the [ICM Monte Carlo method](http://www.molsoft.com/man/icm-commands.html#montecarlo), which is default coupled with ICM Minimization. There are also functions that change coordinates without respect to force field. 
 
 # Move without Energy Sampling
 ## Superimpose
@@ -18,7 +14,7 @@ ICM provides functions to sample conformations for a range of molecules from sta
 * Bonus: Impose distance restraint in selected places, energy sample the terminus
 
 # ICM Monte Carlo
-ICM Monte Carlo operates on discrete combinations of internal coordinates. Each random move changes at least 8 variable values. It is a versatile technique to tunnel through low-energy conformations. There are a lot of hyperparameters to look at. A Recipe Tree is provided to facilitate the choices.
+ICM Monte Carlo operates on discrete combinations of internal coordinates. Each random move changes at least 8 variable values. It is a versatile technique to tunnel through low-energy conformations. There are a lot of hyperparameters to look at. A Recipe Tree is provided to facilitate the choices; they are explained in Parameters.
 
 ## Recipe Tree
 * Computation Power
