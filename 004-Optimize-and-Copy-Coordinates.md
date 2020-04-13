@@ -28,6 +28,7 @@ Note it is advisable to reset all of these to default right after performing Mon
 ## Further Heuristics
 ICM can also handle the following scenarios with heuristics.
 * Move lighter part of Termini (reverse superimpose)
+* * Note local cannot be used with reverse
 * Getting all explored local minima
 
 ## Debug
