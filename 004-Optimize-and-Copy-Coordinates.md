@@ -1,4 +1,6 @@
-ICM provides functions to change coordinates of a wide range of biomolecules and generic chemicals. The underlying back-end for these functions are usually the ICM Monte Carlo, which is default coupled with ICM Minimization. There are also functions that change coordinates without Energy Sampling. 
+ICM provides functions to change coordinates of a wide range of biomolecules and generic chemicals. The underlying back-end for these functions are usually the ICM Monte Carlo, which is default coupled with ICM Minimization. There are also functions that change coordinates without Energy Sampling. Most importantly, it is packaged with heuristics that ensure validity For example, the following assure flat peptide plane.
+
+> [206] OMEGA=    74 reset to 180. for v_5w0pNoT506End3.PTH1R/^A554/omg
 
 # ICM Monte Carlo
 [ICM Monte Carlo](http://www.molsoft.com/man/icm-commands.html#montecarlo) operates on discrete combinations of internal coordinates. This reduces the amount of variables to be sampled. Intuitively, from 6N to 6(N-1) assuming a long chain with 6 parameters each edge, usually even less. Each random step is required to change at least 8 variable values following a [restrained multivariate normal](http://molsoft.com/icm/terms.html#term-rs). It is a versatile technique to tunnel through low-energy conformations. 
@@ -29,15 +31,17 @@ ICM can also handle the following scenarios with heuristics.
 * Getting all explored local minima
 
 ## Debug
-There could be good sign that Parameter choices are not correct (e.g. resulting in no acceptance) if the following tables are not printed. In this case, likely you need to tune parameters in Escape difficulty.
+* The lower right corner of GUI should display a progress bar with "Monte Carlo".
+* If the following tables are not printed, there could be good sign that Parameter choices are not correct (e.g. resulting in no acceptance) 
+> > `1     2      3   4     5    6   7    8    9        10        11   12     13    14 `\
+> > `DY Visi    600  16   gln  xi3 70   -98   94   -322.04   -324.56   35   4.87 51559 `\
+> > `__ __      600  32   ile BPMC ipt  ipt  ipt   -324.56   -290.80   18  65.72 51577 `\
+> > `_Y Visi    600  16   gln BPMC qmm  qmt  qmm   -324.56   -323.93   41   3.78 51618 `\
+> > `Info> 4 stack conformations saved to def.cnf [3 compressed] `\
+> > `Info> nSteps=     74, nTrials=      80, AcceptRatio= 0.92500, `\
+> > `Info> BestEnergy=    -6.01, Step     37; nCalls=    2009, eachMcVar =  1.88 `
+* The table above could also be the cause of failure as it burdens the display. You can suppress it by mute.
 
-> `1     2      3   4     5    6   7    8    9        10        11   12     13    14 `\
-> `DY Visi    600  16   gln  xi3 70   -98   94   -322.04   -324.56   35   4.87 51559 `\
-> `__ __      600  32   ile BPMC ipt  ipt  ipt   -324.56   -290.80   18  65.72 51577 `\
-> `_Y Visi    600  16   gln BPMC qmm  qmt  qmm   -324.56   -323.93   41   3.78 51618 `\
-> `Info> 4 stack conformations saved to def.cnf [3 compressed] `\
-> `Info> nSteps=     74, nTrials=      80, AcceptRatio= 0.92500, `\
-> `Info> BestEnergy=    -6.01, Step     37; nCalls=    2009, eachMcVar =  1.88 `
 
 ## Parameters
 These parameters can seriously affect the behaviour of Monte Carlo. A recipe tree is provided to help selection.
