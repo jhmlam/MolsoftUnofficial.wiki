@@ -30,8 +30,7 @@ There are a few very important parameters to consider
 > > * Note that the ICM Monte Carlo oscillates between minimization steps and random steps. The period of oscillation is determined by Actions below, but seldom by mncalls.
 > > * Early exits possible, therefore maximum number. 
 > > * Suggested amount
-> > > * 1-2 residues - mncallsMC = 10000
-> > > * 3-4 residues - mncallsMC = 100000
+> > > * <5 residues - mncallsMC = 100000
 > > > * 15-20 residues - mncallsMC = 5000000
 
 * Discrete Conformer Stacks
@@ -40,7 +39,7 @@ There are a few very important parameters to consider
 > > > * mnconf = mnvisits
 
 > * [vicinity = 15.0](http://molsoft.com/icm/icm-commands.html#compare) determines whether two conformers are considered within the same discrete stack conformation. e.g. a [RMS difference = 3.0](http://molsoft.com/icm/reals.html#vicinity) could be consider no difference for discrete bins of 5.0; both conformers will be placed in the same stack. This parameter is linked to visitsAction.
-> > * Suggested amount. Advisable not to change it 
+> > * Suggested amount. Advisable not to change it, unless a different comparison method e.g. angstrom rather than default degree is used.
 > > > * vicinity = 15.0
 
 * Actions
@@ -51,14 +50,20 @@ There are a few very important parameters to consider
 > > * "exit" - exit the MC procedure
 > > * "cross" - ???
 > * [visitsAction](http://molsoft.com/icm/preference.html#visitsAction) determines action when one discrete stack is overvisited i.e. [mnvisits = 50](http://molsoft.com/icm/integer-shell-variables.html#mnvisits) is reached; you may consider a larger mnvisits as number of variable grows e.g. MC on a long peptide chain may require mnvisits > 300.
+> > * Suggested amount
+> > > * <5 residues - mnvisits = 50
+> > > * 15-20 residues - mnvisits = 100
 > * [highEnergyAction](http://molsoft.com/icm/preference.html#highEnergyAction)
-
+> > * Suggested amount
+> > > * Easy escape - highEnergyAction = "heat"
+> > > * Difficult escape - highEnergyAction = "random"
 * mcJump mcShake
 
 
-A recipe
-* Large movement expected: High temperature, vicinity, mcShake
-* Small movement
+A recipe tree
+* Peptide length
+> * Long peptides: mnvisits = 100
+> * Short peptides: 
 * Difficult escape: randomise
 
 
@@ -78,13 +83,3 @@ Given a chemical crosslink adduct e.g. [BrEtY-Cys](https://pubs.acs.org/doi/10.1
 
 Notice what is changed from default are `diel = 1.0` (default: 78.5), `maxener = 1000.0` (default: 10.0) and `vicinity = 50.0` (default: 15.0) and `mcShake = 5.0` (default: 2.0). Short comments:
 
-> Vicinity
-> reducing vicinity below some level will typically not produce any new conformers.
-> maximum angular root-mean-square deviation per variable (degrees) or cartesian root-mean-square deviation per atom (Angstroms) when two structures are still considered belonging to the same conformational family in conformational stack manipulations. The type of comparison is defined by the compare command. Examples:
->
-> compare a_//ca,c,n  # compare by Cartesian RMSD 
-> vicinity = 3.0      # conf. are similar if RMSD< 3 A 
-> 
-> compare v_//phi,psi # compare by angular RMSD 
-> vicinity = 40.0     # conf. are similar if aRMSD < 40 deg 
->Default (15.0) . Do not forget to set it to a lower value if Cartesian RMSD is compared.
