@@ -1,7 +1,9 @@
 ICM provides functions to change coordinates of a wide range of biomolecules and generic chemicals. The underlying back-end for these functions are usually the ICM Monte Carlo, which is default coupled with ICM Minimization. There are also functions that change coordinates without Energy Sampling. 
 
 # ICM Monte Carlo
-[ICM Monte Carlo](http://www.molsoft.com/man/icm-commands.html#montecarlo) operates on discrete combinations of internal coordinates. Each random move changes at least 8 variable values. It is a versatile technique to tunnel through low-energy conformations. There are a lot of hyperparameters to look at. A Recipe Tree is provided to facilitate the choices; they are explained in Parameters.
+[ICM Monte Carlo](http://www.molsoft.com/man/icm-commands.html#montecarlo) operates on discrete combinations of internal coordinates. Each random move changes at least 8 variable values. It is a versatile technique to tunnel through low-energy conformations. 
+* There are a lot of hyperparameters to look at. A Recipe Tree is provided to facilitate the choices; they are explained in Parameters.
+* It is by default coupled with minimisation. Minimisation could be run as a standalone.
 
 ## Recipe Tree
 * Computation Power
@@ -90,6 +92,8 @@ Given a chemical crosslink adduct e.g. [BrEtY-Cys](https://pubs.acs.org/doi/10.1
 
 Notice what is changed from default are `diel = 1.0` (default: 78.5), `maxener = 1000.0` (default: 10.0) and `vicinity = 50.0` (default: 15.0) and `mcShake = 5.0` (default: 2.0). Short comments:
 
+
+# ICM Minimisation
 
 # Move without Energy Sampling
 ## Superimpose
