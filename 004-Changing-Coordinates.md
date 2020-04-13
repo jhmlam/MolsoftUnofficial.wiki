@@ -8,8 +8,8 @@ ICM provides functions to change coordinates of a wide range of biomolecules and
 ## Recipe Tree
 Note it is advisable to reset all of these to default right after performing Monte Carlo, because they are unfortunately global. See below
 
-* Computation Power
-> * nProc = 4
+* System
+> * nProc = 4;randomSeed = 2493059372
 * Peptide length - Lengths of residue
 > * <10 residues: mnvisits = 50;mnconf = mnvisits;mncallsMC = 100000
 > * \>10 residues: mnvisits = 100;mnconf = mnvisits;mncallsMC = 5000000
