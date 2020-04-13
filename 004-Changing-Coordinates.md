@@ -18,7 +18,18 @@ ICM provides functions to sample conformations for a range of molecules from sta
 * Bonus: Impose distance restraint in selected places, energy sample the terminus
 
 # ICM Monte Carlo
-We may ask how ICM Monte Carlo differs from what is done in other software package. 
+ICM Monte Carlo operates on discrete combinations of internal coordinates. Each random move changes at least 8 variable values. It is a versatile technique to tunnel through low-energy conformations. There are a lot of hyperparameters to look at. A Recipe Tree is provided to facilitate the choices.
+
+## Recipe Tree
+* Computation Power
+> * nProc = 4
+* Peptide length - Lengths of residue
+> * <10: mnvisits = 50
+> * \>10: mnvisits = 100
+* Escape difficulty - Getting stuck could be high or low energy
+> * Not-difficult:
+> * Difficult: highEnergyAction = "random"
+
 
 ## Parameters
 These parameters can seriously affect the behaviour of Monte Carlo. A recipe tree is provided to help selection.
@@ -63,7 +74,7 @@ These parameters can seriously affect the behaviour of Monte Carlo. A recipe tre
 > > > * Not-difficult escape - highEnergyAction = "stackjump"
 > > > * Difficult escape - highEnergyAction = "random"
 
-> [rejectAction = "heat"](http://molsoft.com/icm/preference.html#rejectAction) determines action taken when [mnreject = 10](http://molsoft.com/icm/integer-shell-variables.html#mnreject) consecutive uphill is met. e.g. high energy or temperature too low. Advisable not to change it.
+> * [rejectAction = "heat"](http://molsoft.com/icm/preference.html#rejectAction) determines action taken when [mnreject = 10](http://molsoft.com/icm/integer-shell-variables.html#mnreject) consecutive uphill is met. e.g. high energy or temperature too low. Advisable not to change it.
 
 * Amplitude of Random Movements 
 > * mcJump 
@@ -73,15 +84,6 @@ These parameters can seriously affect the behaviour of Monte Carlo. A recipe tre
 * Computation Power
 > * nProc = 4 ICM seems to detect and use multiple processor in MC. 
 
-## Recipe tree
-* Computation Power
-> * nProc = 4
-* Peptide length - Lengths of residue
-> * <10: mnvisits = 50
-> * \>10: mnvisits = 100
-* Escape difficulty - Getting stuck could be high or low energy
-> * Not-difficult:
-> * Difficult: highEnergyAction = "random"
 
 ## Reset to Default
 It is advisable to reset all changed parameters to default as ICM remembers.
