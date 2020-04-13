@@ -25,16 +25,32 @@ There are a few very important parameters to consider
 
 * Temperature determines the acceptance ratio in Monte Carlo.
 
-* [Vicinity](http://molsoft.com/icm/icm-commands.html#compare) determines whether two conformers are considered within the same discrete stack conformation. e.g. a difference with RMSD = 3.0 could be consider no difference for discrete bins of 5.0. This parameter is linked to visitsAction.
+* Iteration
+> * [mncallsMC = 1000](http://molsoft.com/icm/integer-shell-variables.html#mncallsMC) determines maximal number of function calls, including minimisation steps (capped by [mncalls=100](http://molsoft.com/icm/integer-shell-variables.html#mncalls)) and random steps (undetermined); mncallsMC is their sum thus would determine the number of random step performed. 
+> > * Note that the ICM Monte Carlo oscillates between minimization steps and random steps. The period of oscillation is determined by Actions below, but seldom by mncalls.
+> > * Early exits possible, therefore maximum number. 
+> > * Suggested amount
+> > > * 1-2 residues - mncallsMC = 10000
+> > > * 3-4 residues - mncallsMC = 100000
+> > > * 15-20 residues - mncallsMC = 5000000
+
+* Discrete Conformer Stacks
+> * mnconf = 50 determines the maximum number of conformers allowable. After overflow, start replacing conformers with high energy
+> > * Suggested amount (Always)
+> > > * mnconf = mnvisits
+
+> * [Vicinity](http://molsoft.com/icm/icm-commands.html#compare) determines whether two conformers are considered within the same discrete stack conformation. e.g. a difference with RMSD = 3.0 could be consider no difference for discrete bins of 5.0. This parameter is linked to visitsAction.
+
 * Actions
-> > Five types are available - "heat","stack-jump","random","cross","exit"
-> > > * "heat" - Double the simulation temperature
-> > > * "stackjump" - jump to the conformation of the least visited slot in the stack.
-> > > * "random" - randomize all free variables according to the mcJump parameter
-> > > * "exit" - exit the MC procedure
-> > > * "cross" - ???
-> > * [visitsAction](http://molsoft.com/icm/preference.html#visitsAction) determines action when one discrete stack is overvisited i.e. [mnvisits = 50](http://molsoft.com/icm/integer-shell-variables.html#mnvisits) is reached; you may consider a larger mnvisits as number of variable grows e.g. MC on a long peptide chain may require mnvisits > 300.
-> > * [highEnergyAction](http://molsoft.com/icm/preference.html#highEnergyAction)
+> * Five types are available - "heat","stack-jump","random","cross","exit"
+> > * "heat" - Double the simulation temperature
+> > * "stackjump" - jump to the conformation of the least visited slot in the stack.
+> > * "random" - randomize all free variables according to the mcJump parameter
+> > * "exit" - exit the MC procedure
+> > * "cross" - ???
+> * [visitsAction](http://molsoft.com/icm/preference.html#visitsAction) determines action when one discrete stack is overvisited i.e. [mnvisits = 50](http://molsoft.com/icm/integer-shell-variables.html#mnvisits) is reached; you may consider a larger mnvisits as number of variable grows e.g. MC on a long peptide chain may require mnvisits > 300.
+> * [highEnergyAction](http://molsoft.com/icm/preference.html#highEnergyAction)
+
 * mcJump mcShake
 
 
