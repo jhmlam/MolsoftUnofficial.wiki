@@ -29,36 +29,37 @@ These parameters can seriously affect the behaviour of Monte Carlo. A recipe tre
 > * [mncallsMC = 1000](http://molsoft.com/icm/integer-shell-variables.html#mncallsMC) determines maximal number of function calls, including minimisation steps (capped by [mncalls=100](http://molsoft.com/icm/integer-shell-variables.html#mncalls)) and random steps (undetermined); mncallsMC is their sum thus would determine the number of random step performed. 
 > > * Note that the ICM Monte Carlo oscillates between minimization steps and random steps. The period of oscillation is determined by Actions below, but seldom by mncalls.
 > > * Early exits possible, therefore maximum number. 
-> > * Suggested amount
+> > * Suggestion
 > > > * <5 residues - mncallsMC = 100000
 > > > * 15-20 residues - mncallsMC = 5000000
 
 * Discrete Conformer Stacks
 > * [mnconf = 50](http://molsoft.com/icm/integer-shell-variables.html#mnconf) determines the maximum number of conformers allowable. After overflow, start replacing conformers with high energy
-> > * Suggested amount (Always)
+> > * Suggestion (Advisable not to change it)
 > > > * mnconf = mnvisits
 
 > * [vicinity = 15.0](http://molsoft.com/icm/icm-commands.html#compare) determines whether two conformers are considered within the same discrete stack conformation. e.g. a [RMS difference = 3.0](http://molsoft.com/icm/reals.html#vicinity) could be consider no difference for discrete bins of 5.0; both conformers will be placed in the same stack. This parameter is linked to visitsAction.
-> > * Suggested amount. Advisable not to change it, unless a different comparison method e.g. angstrom rather than default degree is used.
+> > * Suggestion (Advisable not to change it, unless a different comparison method e.g. angstrom rather than default degree is used.)
 > > > * vicinity = 15.0
 
 * Actions
-> * Five types are available - "heat","stack-jump","random","cross","exit"
-> > * "heat" - Double the simulation temperature
-> > * "stackjump" - jump to the conformation of the least visited slot in the stack.
+> * Five types are available - "heat","stack-jump","random","cross","exit". They are short-handed as an inconsistent integer in each of the action control listed below (visitsAction, rejectAction, highEnergyAction)
+> > * "heat" - Double temperature.
+> > * "stackjump" - jump to adopt least visited conformation in the stack.
 > > * "random" - randomize all free variables according to the mcJump parameter
 > > * "exit" - exit the MC procedure
 > > * "cross" - ???
-> * [visitsAction](http://molsoft.com/icm/preference.html#visitsAction) determines action when one discrete stack is overvisited i.e. [mnvisits = 50](http://molsoft.com/icm/integer-shell-variables.html#mnvisits) is reached.
-> > * Suggested amount
+> * [visitsAction = "heat"](http://molsoft.com/icm/preference.html#visitsAction) determines action when one discrete stack is overvisited i.e. [mnvisits = 50](http://molsoft.com/icm/integer-shell-variables.html#mnvisits) is reached.
+> > * Suggestion
 > > > * <5 residues - mnvisits = 50
 > > > * 15-20 residues - mnvisits = 100
-> > > * Easy escape - highEnergyAction = "heat"
+> > > * Regular escape - highEnergyAction = "heat"
 > > > * Difficult escape - highEnergyAction = "random"
 
-> * [highEnergyAction](http://molsoft.com/icm/preference.html#highEnergyAction)
-> > * Suggested amount
-> > > * Easy escape - highEnergyAction = "heat"
+> * [highEnergyAction = "stackjump"](http://molsoft.com/icm/preference.html#highEnergyAction) determines action taken when there is no change in stack for consecutive amount of accepted trials ([mnhighEnergy = 50](http://molsoft.com/icm/integer-shell-variables.html#mnhighEnergy)). The trials are accepted because they are downhill, but the stack was not replaced as the accepted trials all have higher energy than the existing stack. 
+> > * Default action is "stackjump" i.e. jump to adopt the least visited conformer in stack in hope that the next random change will allow a better than current conformer such that the stack takes it in, but if the hope is dismissed, it will just waste mncallsMC (e.g. a wide area of high energy such that the random move won't escape the area). 
+> > * Suggestion
+> > > * Easy escape - highEnergyAction = "stackjump"
 > > > * Difficult escape - highEnergyAction = "random"
 
 * mcJump mcShake
