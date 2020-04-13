@@ -1,4 +1,4 @@
-ICM provides functions to change coordinates of a wide range of biomolecules and generic chemicals. The underlying back-end for these functions are usually the ICM Monte Carlo, which is default coupled with ICM Minimization. There are also functions that change coordinates without Energy Sampling. Most importantly, it is packaged with heuristics that ensure validity For example, the following assure flat peptide plane.
+ICM provides functions to change coordinates of a wide range of biomolecules and generic chemicals. The underlying back-end for these functions are usually the ICM Monte Carlo, which is default coupled with ICM Minimization. There are also functions that change coordinates without Energy Sampling. Most importantly, it is packaged with heuristics that ensure validity For example, the following is called automatically to assure flat peptide plane.
 
 > [206] OMEGA=    74 reset to 180. for v_5w0pNoT506End3.PTH1R/^A554/omg
 
