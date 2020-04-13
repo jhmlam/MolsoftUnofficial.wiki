@@ -1,20 +1,7 @@
-ICM provides functions to change coordinates of a wide range of biomolecules and generic chemicals. The underlying back-end for these functions are usually the [ICM Monte Carlo method](http://www.molsoft.com/man/icm-commands.html#montecarlo), which is default coupled with ICM Minimization. There are also functions that change coordinates without respect to force field. 
-
-# Move without Energy Sampling
-## Superimpose
-[Superimpose by Mouse Clicks](https://www.molsoft.com/gui/protein-superposition.html) 
-> * `superimposeSelection Nof(as_graph) > 0 ? Obj( as_graph ) : a_*.  no `
-> * `align number a_5w0pNoT506End.PTH1R/1:535 27` Renumber a chain resid
-
-## Copy Conformation
-* Build Quick Model with the C-tail by Homology
-* Homology > Make Multiple Sequence Alignment. (3 sequence: A long one containing all the parts, a short one containing model 1 for part 1 model2 for part 2)
-* Highlight on MSA result for the meeting point e.g. 2-3 residue. Right click Superimpose in MSA panel. Thread through tether.
-* Twist to ensure no collision
-* Bonus: Impose distance restraint in selected places, energy sample the terminus
+ICM provides functions to change coordinates of a wide range of biomolecules and generic chemicals. The underlying back-end for these functions are usually the ICM Monte Carlo, which is default coupled with ICM Minimization. There are also functions that change coordinates without Energy Sampling. 
 
 # ICM Monte Carlo
-ICM Monte Carlo operates on discrete combinations of internal coordinates. Each random move changes at least 8 variable values. It is a versatile technique to tunnel through low-energy conformations. There are a lot of hyperparameters to look at. A Recipe Tree is provided to facilitate the choices; they are explained in Parameters.
+[ICM Monte Carlo](http://www.molsoft.com/man/icm-commands.html#montecarlo) operates on discrete combinations of internal coordinates. Each random move changes at least 8 variable values. It is a versatile technique to tunnel through low-energy conformations. There are a lot of hyperparameters to look at. A Recipe Tree is provided to facilitate the choices; they are explained in Parameters.
 
 ## Recipe Tree
 * Computation Power
@@ -103,3 +90,16 @@ Given a chemical crosslink adduct e.g. [BrEtY-Cys](https://pubs.acs.org/doi/10.1
 
 Notice what is changed from default are `diel = 1.0` (default: 78.5), `maxener = 1000.0` (default: 10.0) and `vicinity = 50.0` (default: 15.0) and `mcShake = 5.0` (default: 2.0). Short comments:
 
+
+# Move without Energy Sampling
+## Superimpose
+[Superimpose by Mouse Clicks](https://www.molsoft.com/gui/protein-superposition.html) 
+> * `superimposeSelection Nof(as_graph) > 0 ? Obj( as_graph ) : a_*.  no `
+> * `align number a_5w0pNoT506End.PTH1R/1:535 27` Renumber a chain resid
+
+## Copy Conformation
+* Build Quick Model with the C-tail by Homology
+* Homology > Make Multiple Sequence Alignment. (3 sequence: A long one containing all the parts, a short one containing model 1 for part 1 model2 for part 2)
+* Highlight on MSA result for the meeting point e.g. 2-3 residue. Right click Superimpose in MSA panel. Thread through tether.
+* Twist to ensure no collision
+* Bonus: Impose distance restraint in selected places, energy sample the terminus
