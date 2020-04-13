@@ -49,14 +49,18 @@ There are a few very important parameters to consider
 > > * "random" - randomize all free variables according to the mcJump parameter
 > > * "exit" - exit the MC procedure
 > > * "cross" - ???
-> * [visitsAction](http://molsoft.com/icm/preference.html#visitsAction) determines action when one discrete stack is overvisited i.e. [mnvisits = 50](http://molsoft.com/icm/integer-shell-variables.html#mnvisits) is reached; you may consider a larger mnvisits as number of variable grows e.g. MC on a long peptide chain may require mnvisits > 300.
+> * [visitsAction](http://molsoft.com/icm/preference.html#visitsAction) determines action when one discrete stack is overvisited i.e. [mnvisits = 50](http://molsoft.com/icm/integer-shell-variables.html#mnvisits) is reached.
 > > * Suggested amount
 > > > * <5 residues - mnvisits = 50
 > > > * 15-20 residues - mnvisits = 100
+> > > * Easy escape - highEnergyAction = "heat"
+> > > * Difficult escape - highEnergyAction = "random"
+
 > * [highEnergyAction](http://molsoft.com/icm/preference.html#highEnergyAction)
 > > * Suggested amount
 > > > * Easy escape - highEnergyAction = "heat"
 > > > * Difficult escape - highEnergyAction = "random"
+
 * mcJump mcShake
 
 
