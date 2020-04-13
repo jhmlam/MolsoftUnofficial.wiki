@@ -53,7 +53,7 @@ These parameters can seriously affect the behaviour of Monte Carlo. A recipe tre
 > > * Suggestion
 > > > * <5 residues - mnvisits = 50
 > > > * 15-20 residues - mnvisits = 100
-> > > * Regular escape - highEnergyAction = "heat"
+> > > * Easy escape - highEnergyAction = "heat"
 > > > * Difficult escape - highEnergyAction = "random"
 
 > * [highEnergyAction = "stackjump"](http://molsoft.com/icm/preference.html#highEnergyAction) determines action taken when there is no change in stack for consecutive amount of accepted trials ([mnhighEnergy = 50](http://molsoft.com/icm/integer-shell-variables.html#mnhighEnergy)). The trials are accepted because they are downhill, but the stack was not replaced as the accepted trials all have higher energy than the existing stack. 
@@ -62,14 +62,17 @@ These parameters can seriously affect the behaviour of Monte Carlo. A recipe tre
 > > > * Easy escape - highEnergyAction = "stackjump"
 > > > * Difficult escape - highEnergyAction = "random"
 
-* mcJump mcShake
+* Amplitude of Random Movements 
+> * mcJump mcShake
 
 
 ## Recipe tree
-* Peptide length
-> * Long peptides: mnvisits = 100
-> * Short peptides: 
-* Difficult escape: randomise
+* Peptide length - Lengths of residue
+> * <5: mnvisits = 100
+> * 5-15:
+> * >15: mnvisits = 100
+* Escape difficulty - Getting stuck
+> * randomise
 
 ## Examples of Application
 
