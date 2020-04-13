@@ -32,7 +32,7 @@ There could be good sign that Parameter choices are not correct (e.g. resulting 
 These parameters can seriously affect the behaviour of Monte Carlo. A recipe tree is provided to help selection.
 
 * Acceptance Ratio
-> * [temperature = 300](http://molsoft.com/icm/reals.html#temperature) determines the acceptance ratio in Monte Carlo. It  affect "heat" action below as "heat" doubles temperature. The temperature can be adjusted by a cosine schedule [tempCycle = {10000.,600.,2.,0.}](http://molsoft.com/icm/reals.html#temperature) e.g. temperature amplitude (10000,600) cosine period is 2 times longer than MC calls, so it guarantee to fall to 600 at the end of the MC.
+> * [temperature = 300](http://molsoft.com/icm/reals.html#temperature) determines the acceptance ratio in Monte Carlo. Higher temperature increase acceptance ratio. It  affect "heat" action below as "heat" doubles temperature. The temperature can be adjusted by a cosine schedule [tempCycle = {10000.,600.,2.,0.}](http://molsoft.com/icm/reals.html#temperature) e.g. temperature amplitude (10000,600) cosine period is 2 times longer than MC calls, so it guarantee to fall to 600 at the end of the MC.
 > > * Suggestion
 > > > * Not-difficult escape - `temperature = 300;tempCycle = {310.,300.,2.,0.}`
 > > > * Difficult escape - `temperature = 300;tempCycle = {3000.,300.,2.,0.}`
