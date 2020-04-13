@@ -6,14 +6,16 @@ ICM provides functions to change coordinates of a wide range of biomolecules and
 * It is by default coupled with minimisation. Minimisation could be run as a standalone.
 
 ## Recipe Tree
+Note it is advisable to reset all of these to default right after performing Monte Carlo. See below
+
 * Computation Power
 > * nProc = 4
 * Peptide length - Lengths of residue
-> * <10: mnvisits = 50
-> * \>10: mnvisits = 100
+> * <10 residues: mnvisits = 50;mncallsMC = 100000
+> * \>10 residues: mnvisits = 100;mncallsMC = 5000000
 * Escape difficulty - Getting stuck could be high or low energy
-> * Not-difficult:
-> * Difficult: highEnergyAction = "random"
+> * Not-difficult: visitsAction = "heat"
+> * Difficult: visitsAction = "random";highEnergyAction = "random"
 
 
 ## Parameters
@@ -46,7 +48,8 @@ These parameters can seriously affect the behaviour of Monte Carlo. A recipe tre
 > > * "exit" - exit the MC procedure
 > > * "cross" - ???
 
-> * [visitsAction = "heat"](http://molsoft.com/icm/preference.html#visitsAction) determines action when one discrete stack is overvisited i.e. [mnvisits = 50](http://molsoft.com/icm/integer-shell-variables.html#mnvisits) is reached.
+> * [visitsAction = "heat"](http://molsoft.com/icm/preference.html#visitsAction) determines action when one discrete stack is overvisited i.e. [mnvisits = 50](http://molsoft.com/icm/integer-shell-variables.html#mnvisits) is reached. Note the stack is updated according to highEnergyAction if all/consecutive consequent visits results in higher energy. If "heat" does not help, it is valid to use "random"; both are heuristics.
+
 > > * Suggestion
 > > > * <10 residues - mnvisits = 50
 > > > * \>10 residues - mnvisits = 100
