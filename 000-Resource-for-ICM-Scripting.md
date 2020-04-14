@@ -10,8 +10,12 @@ First and foremost, there is an official Molsoft channel! It is dedicated to bas
 > > * 00:36:00 on imposing loop conformation by `Thread Through Tether`. Very useful. Skip to 00:44:00, stop at 00:48:30, No need to go through the rest. Briefly, given two intact protein substructures aligned with structurally close C- and N- parts, restraints can be placed on one substructure forcing its in-between part to adopt conformation of the aligned partnering substructure. We will do a summary on page.
 > * [Loop Modelling](https://www.youtube.com/watch?v=UpJME46Lr2Y) teaches techniques to propose conformation(s) for a missing loop.
 > > * 00:35:00 on `Grafting`. Non trivial copying of conformations.
+
 ## Mouse Clicks
 Perhaps, the unofficial second step to learn ICM scripting. Some mouse clicks could trigger display of underlying macros in the terminal. You may want to document these for use later on.
+
+* Molsoft also provides written [Mouse Click Tutorials](https://www.molsoft.com/gui/tutorials.html)
+
 
 ## Macro
 ICM Shell comes with pre-defined functions call "macro". They are written by master-level ICM users. There are indeed much more macros than what listed online in manual.  
