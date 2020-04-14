@@ -12,9 +12,9 @@ So, how to do it?
 There are various ways to open this exercise on command lines e.g. open files > organise matrix >  operate on the matrix. After considering the fuss of compatibility on different machines, I will first skip the file opening part and supply it later.
 
 ## Organise Matrix
-As a prior, assume we have opened the csv by mouse clicks; it displays in an Excel-like format. Now, we want to organise this matrix as a ICM Table to facilitate operations on this matrix.
+Assume we have opened the csv by mouse clicks; it displays in an Excel-like format. Now, we want to organise this matrix as a ICM Table to facilitate operations on this matrix.
 
-
+* Note that column name with space e.g. "PTH1R Position" will be renamed as "PTH1R_Position", even though we can still read the space on screen (the Excel-like display)
 
 ## Operate on Matrix
 
