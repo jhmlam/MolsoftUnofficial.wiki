@@ -4,34 +4,19 @@ ICM provides functions to change coordinates of a wide range of biomolecules and
 
 # ICM Monte Carlo
 [ICM Monte Carlo](http://www.molsoft.com/man/icm-commands.html#montecarlo) operates on discrete combinations of internal coordinates. This reduces the amount of variables to be sampled. Intuitively, from 6N to 6(N-1) assuming a long chain with 6 parameters each edge, usually even less. Each random step is required to change at least 8 variable values following a [restrained multivariate normal](http://molsoft.com/icm/terms.html#term-rs). It is a versatile technique to tunnel through low-energy conformations. 
-* There are a lot of hyperparameters to look at. A Recipe Tree is provided to facilitate the choices; they are explained in Hyperparameters.
-* * All ICM monte carlo hyperparameters come as defined globals - it means ICM will remember the change as long as the hyperparameters were not defined again. Also, it is important to reset them back to default once your own monte carlo is completed.
-* ICM Monte Carlo is by default coupled with minimisation. Minimisation could be run as a standalone.
-* If not specified, only the best conformation is kept. Therefore, it is effectively looking for the global minimum.
+
+* ICM Monte Carlo is by default coupled with minimisation, which could be run as a standalone.
+* * If not specified, only the best conformation is kept. Therefore, it is effectively looking for the global minimum.
+* ICM Monte Carlo is packaged with useful heuristics concerning different practical scenarios and quick fix-ups.
+* The behaviour of Monte Carlo can be fine-tuned with hyperparameters. A Recipe Tree is provided to facilitate the choices; they are explained in Hyperparameters.
+* * Note. These hyperparameters come as defined globals - it means ICM will remember the change unless they are defined again. So, it is important to reset them back to default once your own monte carlo is completed.
+
 
 All application commands observe the following format.
 * `montecarlo choice_of_heuristics choice_of_atom_selection`
 
-Some of the most common heuristics and corresponding command lines are demonstrated in the second next subsection.
+Some of the most common heuristics and corresponding command lines are demonstrated below.
 
-
-
-## Recipe Tree for Hyperparameters
-Note it is advisable to reset all of these to default right after performing Monte Carlo, because they are unfortunately global. See below
-
-* System
-> * nProc = 4;randomSeed = 2493059372
-* Unchanged
-> 
-* Peptide length - Lengths of residue
-> * <10 residues: `mnvisits = 50;mnconf = mnvisits;mncallsMC = 100000`
-> * \>10 residues: `mnvisits = 100;mnconf = mnvisits;mncallsMC = 5000000`
-* Escape difficulty - Getting stuck could be high or low energy
-> * Not-difficult: `visitsAction = "heat";highEnergyAction = "stackjump";temperature = 300;tempCycle = {310.,300.,2.,0.}`
-> * Difficult: `visitsAction = "random";highEnergyAction = "random";temperature = 600;tempCycle = {3000.,600.,2.,0.}`
-
-* Defaults - Make sure to reset after performing MC
-> `mnvisits = 50;mnconf = mnvisits;mncallsMC = 1000;visitsAction = "heat";highEnergyAction = "stackjump";temperature = 300;tempCycle = {310.,300.,2.,0.}`
 
 ## Further Heuristics
 ICM can also handle the following scenarios with heuristics.
@@ -51,6 +36,26 @@ ICM can also handle the following scenarios with heuristics.
 > > `Info> BestEnergy=    -6.01, Step     37; nCalls=    2009, eachMcVar =  1.88 `
 * The table above could also be the cause of failure as it burdens the display. You can suppress it by mute.
 * ICM Minimization thread safety (???)
+
+
+
+
+## Recipe Tree for Hyperparameters
+Note it is advisable to reset all of these to default right after performing Monte Carlo, because they are unfortunately global. See below
+
+* System
+> * nProc = 4;randomSeed = 2493059372
+* Unchanged
+> 
+* Peptide length - Lengths of residue
+> * <10 residues: `mnvisits = 50;mnconf = mnvisits;mncallsMC = 100000`
+> * \>10 residues: `mnvisits = 100;mnconf = mnvisits;mncallsMC = 5000000`
+* Escape difficulty - Getting stuck could be high or low energy
+> * Not-difficult: `visitsAction = "heat";highEnergyAction = "stackjump";temperature = 300;tempCycle = {310.,300.,2.,0.}`
+> * Difficult: `visitsAction = "random";highEnergyAction = "random";temperature = 600;tempCycle = {3000.,600.,2.,0.}`
+
+* Defaults - Make sure to reset after performing MC
+> `mnvisits = 50;mnconf = mnvisits;mncallsMC = 1000;visitsAction = "heat";highEnergyAction = "stackjump";temperature = 300;tempCycle = {310.,300.,2.,0.}`
 
 # ICM Minimisation
 
