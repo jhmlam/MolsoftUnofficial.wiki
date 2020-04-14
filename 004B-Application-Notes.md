@@ -3,7 +3,8 @@ The section contains use typical applications.
 # Optimization
 
 ### High Precision Loop Modelling
-`loopmodelBG a_PTH1R/531:541 1. no no no ? "orig" : ""`
+Say, your client brought you a PDB with poor protein health e.g. comes with a few dubious cis-Pro or general cis-peptide bond. How to fix it? A nice ICM macro.
+* `loopmodelBG a_PTH1R/531:541 1. no no no ? "orig" : ""`
 
 ### Flexible Protein Docking
 We want to set up custom restraints that guide the Monte Carlo sampling of some protein conformations. For example, C-term of a protein e.g. PTH1R is known to be flexible preventing structural elucidation, but we somehow obtained a distance matrix concerning pairwise distance of each of its C-alpha. How to set up restraints to guide Monte Carlo?
