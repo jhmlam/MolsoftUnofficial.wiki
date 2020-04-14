@@ -7,7 +7,7 @@ ICM provides functions to change coordinates of a wide range of biomolecules and
 
 * ICM Monte Carlo is by default coupled with minimisation, which could be run as a standalone.
 * * If not specified, only the best conformation is kept. Therefore, it is effectively looking for the global minimum.
-* ICM Monte Carlo is packaged with useful heuristics concerning different practical scenarios and quick fix-ups.
+* ICM Monte Carlo is packaged with useful `Heuristics` for quick fix-up of practical scenarios.
 * The behaviour of Monte Carlo can be fine-tuned with hyperparameters. A Recipe Tree is provided to facilitate the choices; they are explained in Hyperparameters.
 * * Note. These hyperparameters come as defined globals - it means ICM will remember the change unless they are defined again. So, it is important to reset them back to default once your own monte carlo is completed.
 
