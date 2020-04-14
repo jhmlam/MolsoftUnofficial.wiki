@@ -9,9 +9,10 @@ ICM provides functions to change coordinates of a wide range of biomolecules and
 * If not specified, only the best conformation is kept. Therefore, it effectively explores for the global minimum.
 
 All application commands observe the following format.
-`montecarlo choice_of_heuristics choice_of_atom_selection`
+* `montecarlo choice_of_heuristics choice_of_atom_selection`. Some of the most common heuristics and command line are demonstrated at the end of the page.
+* One special note is that all ICM monte carlo hyperparameters come as defined globals - it means ICM will remember the change as long as the hyperparameters were not defined again. Also, it is important to reset them back to default once your own monte carlo is completed.
 
-## Recipe Tree for parameters
+## Recipe Tree for Hyperparameters
 Note it is advisable to reset all of these to default right after performing Monte Carlo, because they are unfortunately global. See below
 
 * System
