@@ -5,6 +5,7 @@ The section contains use typical applications.
 ### High Precision Loop Modelling
 Say, your client brought you a PDB with poor protein health e.g. comes with a few dubious cis-Pro or general cis-peptide bond. How to fix it? A nice ICM macro.
 * `loopmodelBG a_PTH1R/531:541 1. no no no ? "orig" : ""`
+This can also be used to minimize and sample loop conformations. All sampled conformations are stored as stack. Refer to tutorial here for [mouse click (keyword: cis/trans)](https://www.molsoft.com/gui/tut3.html).
 
 ### Flexible Protein Docking
 We want to set up custom restraints that guide the Monte Carlo sampling of some protein conformations. For example, C-term of a protein e.g. PTH1R is known to be flexible preventing structural elucidation, but we somehow obtained a distance matrix concerning pairwise distance of each of its C-alpha. How to set up restraints to guide Monte Carlo?
