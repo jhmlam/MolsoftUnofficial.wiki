@@ -8,6 +8,9 @@ ICM provides functions to change coordinates of a wide range of biomolecules and
 * It is by default coupled with minimisation. Minimisation could be run as a standalone.
 * If not specified, only the best conformation is kept. Therefore, it effectively explores for the global minimum.
 
+All application commands observe the following format.
+`montecarlo choice_of_heuristics choice_of_atom_selection`
+
 ## Recipe Tree for parameters
 Note it is advisable to reset all of these to default right after performing Monte Carlo, because they are unfortunately global. See below
 
