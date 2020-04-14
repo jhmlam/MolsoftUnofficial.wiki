@@ -44,7 +44,7 @@ ICM can also handle the following scenarios with heuristics.
 * The table above could also be the cause of failure as it burdens the display. You can suppress it by mute.
 * ICM Minimization thread safety (???)
 
-## Parameters
+## Hyperparameters
 These parameters can seriously affect the behaviour of Monte Carlo. A recipe tree is provided to help selection.
 
 * Acceptance Ratio
