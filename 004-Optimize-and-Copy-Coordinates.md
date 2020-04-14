@@ -33,7 +33,7 @@ ICM can also handle the following scenarios with heuristics.
 
 ## Debug
 * The lower right corner of GUI should display a progress bar with "Monte Carlo".
-* If the following tables are not printed, there could be good sign that Parameter choices are not correct (e.g. resulting in no acceptance) 
+* If the following table is not printed, there could be good sign that Parameter choices are not correct (e.g. resulting in no acceptance). The most important is the Info line; it summarises the experimental AcceptRatio out of number of steps. Once it turns close to zero, it means we are in a wide minima likely the global.
 > > `1     2      3   4     5    6   7    8    9        10        11   12     13    14 `\
 > > `DY Visi    600  16   gln  xi3 70   -98   94   -322.04   -324.56   35   4.87 51559 `\
 > > `__ __      600  32   ile BPMC ipt  ipt  ipt   -324.56   -290.80   18  65.72 51577 `\
