@@ -4,13 +4,17 @@ ICM provides functions to change coordinates of a wide range of biomolecules and
 
 # ICM Monte Carlo
 [ICM Monte Carlo](http://www.molsoft.com/man/icm-commands.html#montecarlo) operates on discrete combinations of internal coordinates. This reduces the amount of variables to be sampled. Intuitively, from 6N to 6(N-1) assuming a long chain with 6 parameters each edge, usually even less. Each random step is required to change at least 8 variable values following a [restrained multivariate normal](http://molsoft.com/icm/terms.html#term-rs). It is a versatile technique to tunnel through low-energy conformations. 
-* There are a lot of hyperparameters to look at. A Recipe Tree is provided to facilitate the choices; they are explained in Parameters.
-* It is by default coupled with minimisation. Minimisation could be run as a standalone.
-* If not specified, only the best conformation is kept. Therefore, it effectively explores for the global minimum.
+* There are a lot of hyperparameters to look at. A Recipe Tree is provided to facilitate the choices; they are explained in Hyperparameters.
+* * All ICM monte carlo hyperparameters come as defined globals - it means ICM will remember the change as long as the hyperparameters were not defined again. Also, it is important to reset them back to default once your own monte carlo is completed.
+* ICM Monte Carlo is by default coupled with minimisation. Minimisation could be run as a standalone.
+* If not specified, only the best conformation is kept. Therefore, it is effectively looking for the global minimum.
 
 All application commands observe the following format.
-* `montecarlo choice_of_heuristics choice_of_atom_selection`. Some of the most common heuristics and command line are demonstrated at the end of the page.
-* One special note is that all ICM monte carlo hyperparameters come as defined globals - it means ICM will remember the change as long as the hyperparameters were not defined again. Also, it is important to reset them back to default once your own monte carlo is completed.
+* `montecarlo choice_of_heuristics choice_of_atom_selection`
+
+Some of the most common heuristics and corresponding command lines are demonstrated in the second next subsection.
+
+
 
 ## Recipe Tree for Hyperparameters
 Note it is advisable to reset all of these to default right after performing Monte Carlo, because they are unfortunately global. See below
