@@ -1,6 +1,8 @@
-The section contains use typical application.
+The section contains use typical applications.
 
-### Loop Modelling
+# Optimization
+
+### High Precision Loop Modelling
 `loopmodelBG a_PTH1R/531:541 1. no no no ? "orig" : ""`
 
 ### Restrained Flexible Sampling
