@@ -2,12 +2,19 @@ The section contains use typical applications.
 
 # Optimization
 
-### High Precision Loop Modelling
+### Loop Modelling by High Precision Monte Carlo
 Say, your client brought you a PDB with poor protein health e.g. comes with a few dubious cis-Pro or general cis-peptide bond. How to fix it? A nice ICM macro.
 * `loopmodelBG a_PTH1R/531:541 1.043 no no no ? "orig" : ""`
 
 > * This can also be used to minimize and sample loop conformations; results are stored as stack. Refer to tutorial here for [mouse click (keyword: cis/trans)](https://www.molsoft.com/gui/tut3.html).
 > * Note. Depending on the length of loop (llength), the process can take hours to complete. e.g. 10 residues 7 hours. It follows the equation `mncallsMC =  50000+2000*Integer(1.043*Power(2,llength)+1)`
+
+### Loop Modelling by Conformation Letters
+Rough modelling by Conformation Letters
+`s_out = "" `
+`s_out+=" db " `
+`s_out+=" embed " `
+`shakeLoop as_graph s_out no `
 
 ### Flexible Protein Docking
 We want to set up custom restraints that guide the Monte Carlo sampling of some protein conformations. For example, C-term of a protein e.g. PTH1R is known to be flexible preventing structural elucidation, but we somehow obtained a distance matrix concerning pairwise distance of each of its C-alpha. How to set up restraints to guide Monte Carlo?
