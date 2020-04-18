@@ -19,7 +19,7 @@ Say, your client brought you a PDB with poor protein health e.g. with some dubio
 > `shakeLoop as_graph s_out no `
 
 * Regularise into standard 
-> * Well, if you are sure that the 2 angstrom C-C bonds are incorrect, simply regularise the bonds to standard distances. Because, ICM works on internal coordinates, the minimization with regular standards will work out beautifully.
+> * Well, if you are sure that the 2 angstrom C-C bonds are incorrect, simply regularise the bonds to standard distances. Because, ICM works on internal coordinates, the minimization with regular standards will work out beautifully (up to [PDB standard](https://validate-rcsb-2.wwpdb.org/)).
 
 ### Flexible Protein Docking
 We want to set up custom restraints that guide the Monte Carlo sampling of some protein conformations. For example, C-term of a protein e.g. PTH1R is known to be flexible preventing structural elucidation, but we somehow obtained a distance matrix concerning pairwise distance of each of its C-alpha. How to set up restraints to guide Monte Carlo?
