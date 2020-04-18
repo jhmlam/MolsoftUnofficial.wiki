@@ -2,21 +2,24 @@ The section contains use typical applications.
 
 # Optimization
 
-### Loop Modelling by High Precision Monte Carlo
-Say, your client brought you a PDB with poor protein health e.g. comes with a few dubious cis-Pro or general cis-peptide bond. How to fix it? A nice ICM macro.
-* `loopmodelBG a_PTH1R/531:541 1.043 no no no ? "orig" : ""`
-
+### Loop Modelling
+Say, your client brought you a PDB with poor protein health e.g. with some dubious cis-peptide bonds and 2 angstrom C-C bonds. How to fix it? Three suggestions
+* Sample Loop Conformation with Monte Carlo
+> `loopmodelBG a_PTH1R/531:541 1.043 no no no ? "orig" : ""`
 > * This can also be used to minimize and sample loop conformations; results are stored as stack. Refer to tutorial here for [mouse click (keyword: cis/trans)](https://www.molsoft.com/gui/tut3.html).
 > * Trivia
 > > * Depending on the length of loop (llength), the process can take hours to complete. e.g. 10 residues 7 hours. It follows the equation `mncallsMC =  50000+2000*Integer(1.043*Power(2,llength)+1)`
 > > * This particular script does not seem to work when unnatural amino acids are present. Look at the macro. How to make it work?
 
-### Loop Modelling by Conformation Letters
-Rough modelling by Conformation Letters
-`s_out = "" `
-`s_out+=" db " `
-`s_out+=" embed " `
-`shakeLoop as_graph s_out no `
+* Enumerate Conformation Letters
+> * You may also want to produce rough models simply based on conformation letters. 
+> `s_out = "" `
+> `s_out+=" db " `
+> `s_out+=" embed " `
+> `shakeLoop as_graph s_out no `
+
+* Regularise into standard 
+> * Well, if you are sure that the 2 angstrom C-C bonds are incorrect, simply regularise the bonds to standard distances. Because, ICM works on internal coordinates, the minimization with regular standards will work out beautifully.
 
 ### Flexible Protein Docking
 We want to set up custom restraints that guide the Monte Carlo sampling of some protein conformations. For example, C-term of a protein e.g. PTH1R is known to be flexible preventing structural elucidation, but we somehow obtained a distance matrix concerning pairwise distance of each of its C-alpha. How to set up restraints to guide Monte Carlo?
