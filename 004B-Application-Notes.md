@@ -19,6 +19,7 @@ Say, your client brought you a PDB with poor protein health e.g. with some dubio
 > `shakeLoop as_graph s_out no `
 
 * Regularise into standard 
+> * [Commands](http://www.molsoft.com/man/O-R.html#regularization)
 > * Well, if you are sure that the 2 angstrom C-C bonds are incorrect, simply regularise the bonds to standard distances. Because, ICM works on internal coordinates, the minimization with regular standards will work out beautifully (up to [PDB standard](https://validate-rcsb-2.wwpdb.org/)).
 
 ### Flexible Protein Docking
