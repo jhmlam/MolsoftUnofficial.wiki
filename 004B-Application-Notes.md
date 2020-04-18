@@ -3,7 +3,7 @@ The section contains use typical applications.
 # Optimization
 
 ### Loop Modelling
-Say, your client brought you a PDB with poor protein health e.g. with some dubious cis-peptide bonds and 2 angstrom C-C bonds. How to fix it? Three suggestions
+Say, your client brought you a PDB with poor protein health e.g. with some dubious cis-peptide bonds and 2 angstrom C-C bonds. How to fix it? Further, the protein was shown elsewhere to adopt multiple conformation in some loops. How to sample them? Three suggestions
 * Sample Loop Conformation with Monte Carlo
 > `loopmodelBG a_PTH1R/531:541 1.043 no no no ? "orig" : ""`
 > * This can also be used to minimize and sample loop conformations; results are stored as stack. Refer to tutorial here for [mouse click (keyword: cis/trans)](https://www.molsoft.com/gui/tut3.html).
