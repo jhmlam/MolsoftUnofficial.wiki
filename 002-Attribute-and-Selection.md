@@ -24,6 +24,7 @@ Require assignment of ss in icm object. Note [DSSP Labels](http://www.csb.yale.e
 With proper atom selection, we can now change selected atom attributes
  
 ### Residue Number
+Simple command to renumber residues of a chain
 `align number a_5w0pNoT506End.PTH1R/1:535 27` Renumber a chain resid
 ### Atom Name / Coordinates
 
