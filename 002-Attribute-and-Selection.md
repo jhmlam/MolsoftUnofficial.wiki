@@ -25,7 +25,8 @@ With proper atom selection, we can now change selected atom attributes
  
 ### Residue Number
 Simple command to renumber residues of a chain. Unlike other softwares where residues sharing the same residue number is strictly intolerable, ICM will relabel those overlaping residues as e.g. 518 vs 518a to allow coexistence. This arise usually when user simply cut and paste from another structure and made their PDB files.
-* `align number a_5w0pNoT506End.PTH1R/1:535 27` Renumber a chain resid
+* `align number a_5w0pNoT506End.PTH1R/1:535 27` 
+
 ### Atom Name / Coordinates
 
 
