@@ -18,7 +18,7 @@ Require assignment of ss in icm object. Note [DSSP Labels](http://www.csb.yale.e
 * ` a_/SEH&a_//ca&a_/510:533` All helices ca in region 510 533. These are done through `&`.
 ### Residues
 
-* terminal residues (like N-terminal, C-terminal, and DNA 5' and 3' termini ) a_/T
+* `a_/T` terminal residues (like N-terminal, C-terminal, and DNA 5' and 3' termini).
 
 ## Editing Atom Attribute
 With proper atom selection, we can now change selected atom attributes
