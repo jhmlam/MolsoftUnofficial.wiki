@@ -8,5 +8,9 @@ Major reference pages:
 * http://www.molsoft.com/crystallographic_analysis_tools.html
 
 # Reminders
-* You may want to restrain on secondary structure prior to any optimization.
-* You can set to include X-ray density and Density correlation directly using `set terms only "vw,14,hb,el,to,cn,ss,tz,xr,dc"`
+## Restraints
+You may want to restrain on secondary structure prior to any optimization. You can set to include X-ray density and Density correlation directly using 
+* `set terms only "vw,14,hb,el,to,cn,ss,tz,xr,dc"`
+* `xrWeight =1.`
+* `dcWeight =1.`
+
