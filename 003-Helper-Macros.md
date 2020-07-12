@@ -11,6 +11,13 @@ Similar to DataFrames in Pandas Python, ICM can iterate on Table objects to faci
 
 * Residue Table `calcResTable Res( a_5w0pNoT506End.PTH1R ) a_NULL./`
 
+* Internal coordinate
+> * `s_out = "IC_" + Name( a_ )[1] `
+> * `$s_out = Table( v_ & ! V_//V ) `
+> * `add column $s_out Count( Nof( $s_out )) name="i" index=1`
+> * `group table append $s_out header Replace("#b_Apply (set object a_" + Name( a_ )[1] + ". ; set v_ & ! V_//V "+s_out+".Value[ "+s_out+".i ] )\n#b_Update ("+s_out+".Value[ "+s_out+".i ] = Value( v_ & ! V_//V ))" "#b" "# b") "cursor"`
+> * `set property $s_out header`
+
 # Protein Modelling
 
 * Chain Extension by Sequence
