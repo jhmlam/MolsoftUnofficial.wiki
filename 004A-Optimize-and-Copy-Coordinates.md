@@ -67,7 +67,7 @@ Note it is advisable to reset all of these to default right after performing Mon
 
 ## Copy Conformation
 * Build Quick Model with the C-tail by Homology
-* Bioinfo > Make Multiple Sequence Alignment. (3 sequence: A long one containing all the parts, a short one containing model 1 for part 1 model2 for part 2)
+* Bioinfo > Make Multiple Sequence Alignment. (3 sequence: A long one containing all the parts, a short one containing model 1 for part 1 model2 for part 2) `make sequence Mol( as_graph )` `s_out=Name("aln", unique)` ` alignSeqSel s_out`
 * `set occupancy 1.0 a_*.*`
 * Highlight on MSA result for the meeting point e.g. 2-3 residue. Right click Superimpose in MSA panel. Thread through tether.
 * Twist to ensure no collision
