@@ -17,7 +17,7 @@ Require assignment of ss in icm object. Note [DSSP Labels](http://www.csb.yale.e
 * `a_/S_` All coils
 * ` a_/SEH&a_//ca&a_/510:533` All helices ca in region 510 533. These are done through `&`.
 * `a_.d` select chain d of all available object
-* `a_.d [1]` select chain d of first object
+* `a_.d [1]` select chain d of first object. Equivalent to `a_1.d`
 
 ### Residues
 
