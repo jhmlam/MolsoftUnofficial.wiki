@@ -59,16 +59,21 @@ Note it is advisable to reset all of these to default right after performing Mon
 
 # ICM Minimisation
 
-# Move without Energy Sampling
-## Superimpose
+
+# Superimpose
 [Superimpose by Mouse Clicks](https://www.molsoft.com/gui/protein-superposition.html) 
 > * `superimposeSelection Nof(as_graph) > 0 ? Obj( as_graph ) : a_*.  no `
 > * `align number a_5w0pNoT506End.PTH1R/1:535 27` Renumber a chain resid
 
-## Copy Conformation
+# Grafting Conformation
+This recipe may apply when a part of your protein is missing some residues and you want to build up model by grafting conformation from another protein structure. 
 * Build Quick Model with the C-tail by Homology
 * Bioinfo > Make Multiple Sequence Alignment. (3 sequence: A long one containing all the parts, a short one containing model 1 for part 1 model2 for part 2) `make sequence Mol( as_graph )` `s_out=Name("aln", unique)` ` alignSeqSel s_out`
 * `set occupancy 1.0 a_*.*`
 * Highlight on MSA result for the meeting point e.g. 2-3 residue. Right click Superimpose in MSA panel. Thread through tether.
 * Twist to ensure no collision
 * Bonus: Impose distance restraint in selected places, energy sample the terminus
+
+# Symmetrise a set of chains
+This recipe is useful when you want to assert symmetry among chains of same atomic content.
+
