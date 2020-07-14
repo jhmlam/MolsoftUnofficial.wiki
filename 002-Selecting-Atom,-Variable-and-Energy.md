@@ -39,5 +39,5 @@ Simple command to renumber residues of a chain. Unlike other softwares where res
 
 
 # Energy
-A list of possible energy terms can be viewed by mouse clicking >>
-
+* A list of possible energy terms can be viewed by mouse clicking `MolMechanics>EnergyTerms...>`
+* Printing energy ``
