@@ -35,3 +35,13 @@ Similar to DataFrames in Pandas Python, ICM can iterate on Table objects to faci
 * Phosphorylation
 > > `mutateResidue Res( Res(as_graph) ) & a_A Trim( "sep" , all)`
 > > * One of the big kudos of ICM modelling is that it is packaged with all sorts of difficult decoration (peptide/nucleotide/sugar)
+
+* Regularisation
+> > * After optimisation under artificial constraints, regularisation is recommended to assure correct ramachandrans (and obviously omega angle). Note that even though the monte carlo of ICM carries regularisation procedure, if no conformation was accepted, then correction would not be saved in the resultant structure.
+> > `if no then` 
+> > `s_out = "l_info=no\nregul " + String( Mol(as_graph) ) + " '" + "nter" + "' '" + "cooh" + "' " + String( yes ) + " yes\n" `
+> > `fixQuotes( s_out ) `
+> > `run_bg s_strRes String( Obj( Mol(as_graph) )[1] ) "a_" `
+> > `else `
+> > `regul Mol(as_graph) "nter" "cooh" yes yes`
+
