@@ -41,3 +41,13 @@ Given a chemical crosslink adduct e.g. [BrEtY-Cys](https://pubs.acs.org/doi/10.1
 `confGenBG BretyEstimate Index( BretyEstimate selection all ) 100 50.00 1. yes no no yes no yes no "diel=" + 78.5 + " maxener=" + 1000.00`
 
 Notice what is changed from default are `diel = 1.0` (default: 78.5), `maxener = 1000.0` (default: 10.0) and `vicinity = 50.0` (default: 15.0) and `mcShake = 5.0` (default: 2.0). Short comments:
+
+
+### Regularisation
+After optimisation under artificial constraints, regularisation is recommended to assure correct ramachandrans (and obviously omega angle). Note that even though the monte carlo of ICM carries regularisation procedure, if no conformation was accepted, then correction would not be saved in the resultant structure.
+`if no then` 
+`s_out = "l_info=no\nregul " + String( Mol(as_graph) ) + " '" + "nter" + "' '" + "cooh" + "' " + String( yes ) + " yes\n" `
+`fixQuotes( s_out ) `
+`run_bg s_strRes String( Obj( Mol(as_graph) )[1] ) "a_" `
+`else `
+`regul Mol(as_graph) "nter" "cooh" yes yes`
