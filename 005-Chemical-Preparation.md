@@ -88,5 +88,5 @@ confGenBG t Index( t selection all ) 5 15. 1. yes no no yes no yes no "diel=" + 
 
 
 # Markush
-
+http://www.molsoft.com/gui/combinatorial-chemistry.html
 # Enumerate Reactions
