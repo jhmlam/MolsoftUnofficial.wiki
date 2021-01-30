@@ -8,7 +8,7 @@ I will literally begin every docking project with this protocol as a preliminary
 * List of [possible properties](http://www.molsoft.com/gui/calculate-properties.html) can be viewed by mouse click `Chemistry > Calculate Properties`. Many properties should be pre-calculated and inspected if necessary. They can also be filtered after docking.
 * Hydrogen and Charge Groups: Some chemical moiety could carry questionable charge group (e.g. is there a hydrogen on phosphate?). Building of these hydrogen should be inspected with careful SAR analysis. Hydrogens can be built systematically by altering pH
 * ICM also has nice built-in to [visualise](http://www.molsoft.com/gui/visualize-chemical-space.html#maximum-common-substructure-dendrogram) the chemical space. Most of these algorithm are quick and robust.
-
+* https://molsoft.com/gui/chemical-spreadsheets.html
 ## Standardize molecule
 modify t.mol delete salt 
 modify t.mol delete salt simple 
