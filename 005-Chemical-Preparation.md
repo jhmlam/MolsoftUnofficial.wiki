@@ -1,22 +1,22 @@
-# Start
+# Chemical Table
 I will literally begin every docking project with this protocol as a preliminary. 
 1. Calculate all properties
 2. Standardize molecules
 3. Enumerate Tautomer, Stereoisomer, Charges, Conformers
 
-# Mouse Clicks 
-* List of possible properties can be viewed by mouse click `Chemistry > Calculate Properties`. Many properties should be pre-calculated and inspected if necessary. They can also be filtered after docking.
+## Mouse Clicks 
+* List of [possible properties](http://www.molsoft.com/gui/calculate-properties.html) can be viewed by mouse click `Chemistry > Calculate Properties`. Many properties should be pre-calculated and inspected if necessary. They can also be filtered after docking.
 * Hydrogen and Charge Groups: Some chemical moiety could carry questionable charge group (e.g. is there a hydrogen on phosphate?). Building of these hydrogen should be inspected with careful SAR analysis. Hydrogens can be built systematically by altering pH
+* ICM also has nice built-in to [visualise](http://www.molsoft.com/gui/visualize-chemical-space.html#maximum-common-substructure-dendrogram) the chemical space. Most of these algorithm are quick and robust.
 
-
-# Standardize molecule
+## Standardize molecule
 modify t.mol delete salt 
 modify t.mol delete salt simple 
 delete hydrogen t.mol 
 modify t.mol auto 
 standardizeTautomers t.mol 
 
-# Calculate properties
+## Calculate properties
 add column t function="Nof_Chirals(mol,'any')" index=2 name="nof_Chirals" append  
 add column t function="Nof_Fragments(mol,'*')" index=2 name="nof_Fragments" append  
 add column t function="Nof_Molecules(mol)" index=2 name="nof_Molecules" append  
@@ -59,29 +59,34 @@ add column t function="Max_Fused_Rings(mol,no)" index=2 name="max_Fused_Rings" a
 add column t function="Min_Ring_Size(mol)" index=2 name="min_Ring_Size" append  
 add column t function="Max_Ring_Size(mol)" index=2 name="max_Ring_Size" append  
 
-# Annotate by any common functional group
+## Annotate by any common functional group
 add column t Find( t.mol s_icmhome + "FUNCGROUPS.sdf" problem ) name="funcgroup"
 
-# Annotate by any reactive compound
+## Annotate by any reactive compound
 add column t Find( t.mol s_icmhome + "CHEMFILTER.sdf" problem ) name="chem_alerts"
 
-# Calculate pkA each atom
+## Calculate pkA each atom
 chemCalcPKA Name( variable t.mol ) yes
 
-# Enumerate Formal charge by pH7+-5
+## Enumerate Formal charge by pH7+-5
 enumerate charge t 7. window = 5.00 name = Name( Name( variable t ) + "_charges" unique )
 t = t_charges
 
-# Enumerate Tautomer
+## Enumerate Tautomer
 enumerate tautomer t.mol name = Name( Name( variable t ) + "_tauto" unique ) filter keep 
 add column t_tauto Predict( t_tauto.mol, "MoldHf" ) name="ddHf" 
 sort t_tauto.idx t_tauto.ddHf 
 I_out = Min( index t_tauto.ddHf group t_tauto.idx )
 t = t_tauto
 
-# Enumerate Stereoisomer
+## Enumerate Stereoisomer
 enumerate chiral t.mol name = Name( Name( t table ) + "_stereo" unique ) center = 0
 t = t_stereo
 
-# Enumerate 5 Conformers 
+## Enumerate 5 Conformers 
 confGenBG t Index( t selection all ) 5 15. 1. yes no no yes no yes no "diel=" + 78.5 + " maxener=" + 10.
+
+
+# Markush
+
+# Enumerate Reactions
