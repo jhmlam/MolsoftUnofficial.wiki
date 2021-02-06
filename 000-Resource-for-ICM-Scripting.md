@@ -33,4 +33,5 @@ The online Language Reference is more detailed than what is written in packaged 
 These remarks usually concerns naming conventions
 * Parameters
 > * nXXXXX stands for "number of". mnXXXXX stands for "maximum number of".
-> http://xed.ch/h/icm.html
+> * http://xed.ch/h/icm.html
+> * https://www.molsoft.com/icm/icm-shell.html
