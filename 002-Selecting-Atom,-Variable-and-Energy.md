@@ -23,6 +23,34 @@ Require assignment of ss in icm object. Note [DSSP Labels](http://www.csb.yale.e
 
 * `a_/T` terminal residues (like N-terminal, C-terminal, and DNA 5' and 3' termini).
 
+
+## Keyword Search
+### Residue Type
+* `a_A` peptides and proteins
+* `a_S` sugars
+* `a_W` water including deuterated water (dod)
+* `a_H` hetatm, usually ligands and water molecules
+* `a_L` lipids
+* `a_M` Metals
+* `a_N` nucleic acids
+* `a_U` unknown All the rest untyped.
+
+### Size Characteristics
+* `a_J3:5` number of residues filter, e.g. a_J3:5 3 to 5 residues residues
+* `a_O3[:5]` number of real atoms filter, e.g. a_O3 for more than 3 atoms
+
+### Icm Linked
+* `a_K` molecules with linked sequence alignment
+* `a_Q` molecules which have a seQuence linked to them
+
+### Chain ID
+* `a_C` select by Chain, e.g. a_1.Cabc , use underscore ('_') for space.
+
+### PDB Attribute
+* `a_B` molecules included in Biological unit
+
+
+
 ## Editing Atom Attribute
 With proper atom selection, we can now change selected atom attributes
  
