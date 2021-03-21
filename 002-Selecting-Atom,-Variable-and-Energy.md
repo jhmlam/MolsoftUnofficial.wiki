@@ -63,9 +63,10 @@ Simple command to renumber residues of a chain. Unlike other softwares where res
 
 # Variable
 ## Variable selection
+*`v_` - THis prints all variables 
 ## Editing Variable Attribute
 
-
+## Assign restraint
 # Energy
 * A list of possible energy terms can be viewed by mouse clicking `MolMechanics > EnergyTerms...`
 * Printing energy breakdown `show energy`
