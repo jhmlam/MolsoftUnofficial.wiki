@@ -62,8 +62,17 @@ Simple command to renumber residues of a chain. Unlike other softwares where res
 
 
 # Variable
-## Variable selection
-*`v_` - THis prints all variables 
+## General Syntax
+These can be used with keywords below
+* `V_` All possible variables. 
+* `v_` All unfixed variables. 
+## Selection
+These can be done as free or possible variables e.g. `v_B` or `V_B`
+* `V_B` All bond lengths.
+* `V_A` All bond angles. (Not torsion angles)
+* `V_T` All torsion angles
+
+
 ## Editing Variable Attribute
 
 ## Assign restraint
