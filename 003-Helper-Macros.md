@@ -45,3 +45,11 @@ Similar to DataFrames in Pandas Python, ICM can iterate on Table objects to faci
 > > `else `
 > > `regul Mol(as_graph) "nter" "cooh" yes yes`
 
+* Optimization of Rotamers, Tautomers, Hydrogens
+> > * These are useful commands to optimize selected segment of structure
+> > `optimizeHisProAsnGlnCys a_/hi*,asn,gln,cys`
+> > `optimizeH_zeroOcc rs_opt l_optimize_his l_dyn_prot`
+> > `optimizeHeteroTautomer a_H`
+> > ``
+> > 
+
