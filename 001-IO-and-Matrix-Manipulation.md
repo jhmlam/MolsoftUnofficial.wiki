@@ -14,10 +14,11 @@ There are various ways to open this exercise on command lines e.g. open files > 
 ## Organise Matrix
 Assume we have opened the csv by mouse clicks; it displays in an Excel-like format. Now, we want to organise this matrix as a ICM Table to facilitate operations on this matrix.
 
-* Note that column name with space e.g. "PTH1R Position" will be renamed as "PTH1R_Position", even though we can still read the space on screen (the Excel-like display)
+* Note that column name with space e.g. "PTH1R Position" will be renamed as "PTH1R_Position", even though we can still read the space on screen (the Excel-like display). However, the column name as recognized by ICM syntax below will NOT take in the space nor underscore, it will be t.PTH1RPosition
 
-## Operate on Matrix
+## Operate on Matrix t
 
+* Data of column A - `t.A`
 * Renaming Columns A and B to F and D - `rename column t 'A'//'B' name="F"//"D"`
 # IO
 ## File Opening
