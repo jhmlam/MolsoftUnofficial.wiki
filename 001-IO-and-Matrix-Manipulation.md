@@ -18,7 +18,7 @@ Assume we have opened the csv by mouse clicks; it displays in an Excel-like form
 
 ## Operate on Matrix
 
-
+* Renaming Columns A and B to F and D - `rename column t 'A'//'B' name="F"//"D"`
 # IO
 ## File Opening
 Helpful commands to open files of different formats. These can be easily checked/learnt from recording mouse-clicks.
