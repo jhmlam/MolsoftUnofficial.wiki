@@ -23,7 +23,7 @@ Assume we have opened the csv by mouse clicks; it displays in an Excel-like form
 ## File Opening
 Helpful commands to open files of different formats. These can be easily checked/learnt from recording mouse-clicks.
 * PDB, OB
-* SDF
+* SDF - `read table mol "XXX.sdf"`
 * CSV
 CSV with header
 
