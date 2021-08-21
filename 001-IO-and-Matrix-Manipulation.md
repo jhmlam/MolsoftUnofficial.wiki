@@ -8,7 +8,7 @@ You are given a CSV file, you want to script with respect to data on this file. 
 So, how to do it?
 
 # Matrix
-Assume we have opened a sdf by mouse clicks; it displays in an Excel-ready format. Clipboard copy paste can be done when you are in GUI. 
+Assume we have opened a sdf by mouse clicks; it displays in an Excel-ready format. Clipboard copy paste can be done through mouse when you are in GUI. 
 
 * `open_dir = Path() + "/t.sdf"` - This specifies the current path and the filename
 * `read table mol open_dir` - It can also read a [csv](http://molsoft.com/icm/icm-commands.html#read-table-chunk)
