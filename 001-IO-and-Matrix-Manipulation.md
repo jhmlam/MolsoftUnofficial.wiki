@@ -14,8 +14,13 @@ There are various ways to open this exercise on command lines e.g. open files > 
 ## Organise a Matrix
 Assume we have opened the csv by mouse clicks; it displays in an Excel-like format. 
 
+* `open_dir = Path() + "/t.sdf"`
+* `read table mol open_dir`
+
 
 Now, we want to organise this matrix as a ICM Table to facilitate operations on this matrix.
+
+* `add column t 5.*Log(Abs(t.Score),2)+Log(Abs(t.CScore),2) index=3 name="Score2"` : This [adds](http://molsoft.com/icm/icm-commands.html#add-column) a new column called "Score2"
 * `sort t.Score reverse`: This [sorts](http://molsoft.com/icm/icm-commands.html#sort) column Score in descending order 
 * `rename column t "Max_min_"//"Max_min_" name = "Comment"//"Comment"`: This [rename](http://molsoft.com/icm/icm-commands.html#rename-column-table) column "Max_min" as "Comment"
 * 
