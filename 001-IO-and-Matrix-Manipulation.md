@@ -11,11 +11,18 @@ So, how to do it?
 
 There are various ways to open this exercise on command lines e.g. open files > organise matrix >  operate on the matrix. After considering the fuss of compatibility on different machines, I will first skip the file opening part and supply it later.
 
-## Organise Matrix
-Assume we have opened the csv by mouse clicks; it displays in an Excel-like format. Now, we want to organise this matrix as a ICM Table to facilitate operations on this matrix.
+## Organise a Matrix
+Assume we have opened the csv by mouse clicks; it displays in an Excel-like format. 
 
-* Note that column name with space e.g. "PTH1R Position" will be renamed as "PTH1R_Position", even though we can still read the space on screen (the Excel-like display). However, the column name as recognized by ICM syntax below will NOT take in the space nor underscore, it will be t.PTH1RPosition
-* * A follow-up thread on this behavior. "Max(Min)" is renamed as "Max_min_". The altered column name can be checked from the terminal "t." Tab Tab Tab.
+
+Now, we want to organise this matrix as a ICM Table to facilitate operations on this matrix.
+* `sort t.Score reverse`: This [sorts](http://molsoft.com/icm/icm-commands.html#sort) column Score in descending order 
+* `rename column t "Max_min_"//"Max_min_" name = "Comment"//"Comment"`: This [rename](http://molsoft.com/icm/icm-commands.html#rename-column-table) column "Max_min" as "Comment"
+* 
+Note that column name with space e.g. "PTH1R Position" will be renamed as "PTH1R_Position", even though we can still read the space on screen (the Excel-like display). 
+* The altered column name space can be checked from the terminal "t." Tab Tab Tab.
+* Column name as recognized by ICM syntax below will NOT take in the space nor underscore, it will be t.PTH1RPosition
+* A follow-up thread on this behavior. "Max(Min)" is renamed as "Max_min_". 
 
 ## Operate on Matrix t
 
