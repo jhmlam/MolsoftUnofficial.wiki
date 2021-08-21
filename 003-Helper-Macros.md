@@ -53,3 +53,6 @@ Similar to DataFrames in Pandas Python, ICM can iterate on Table objects to faci
 > > ``
 > > 
 
+# Docking
+> > `currentDockProj.S_projects=Unique(Sort(Replace( Name(Sarray( s_out + "/*_gc.map|*.dtb" directory sort simple )) "_gc*" "" )))`
+> > `scanMakeHitList project_name obj_file hit_file_name no yes yes 0`
