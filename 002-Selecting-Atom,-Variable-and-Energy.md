@@ -1,6 +1,6 @@
 
 
-There are two main types of Attribute and Selection in ICM, namely Atom and Variable. We will go through them one by one.
+There are 3 main types of Attribute and Selection in ICM, namely Atom, Variable and Energy. We will go through them one by one.
 
 # Atom
 As its name suggest the unit of reference is each atom in an ICM/non-ICM object. Below we consider current object i.e. a_.
