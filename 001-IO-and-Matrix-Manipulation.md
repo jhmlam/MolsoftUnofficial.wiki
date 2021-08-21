@@ -31,7 +31,7 @@ Note that column name with space e.g. "PTH1R Position" will be renamed as "PTH1R
 ## Operate on Matrix t
 
 * `t.A` - This will print the whole column A. It is also the way to call data from that column.
-# `Nof(t)` - This gives the number of rows in the matrix.
+* `Nof(t)` - This gives the number of rows in the matrix.
 * `add column t 5.*Log(Abs(t.Score),2)+Log(Abs(t.CScore),2) index=3 name="Score2"` - This [adds](http://molsoft.com/icm/icm-commands.html#add-column) a new column called "Score2"
 * `delete t[5000: Nof(t)]` - Delete from row 5000 onwards.
 
