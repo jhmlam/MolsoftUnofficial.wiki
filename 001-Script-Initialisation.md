@@ -4,7 +4,9 @@ Very Important. It is encouraged that you start every script of your own with th
 * `call "$ICMHOME/_macro"`
 * `read library`
 
-Loading modules.. _macro  _bioinfo _cheminfo _rebel _ligedit _docking
+It will then print the following 
+
+> Loading modules.. _macro  _bioinfo _cheminfo _rebel _ligedit _docking
 
 And maybe this too.
 
