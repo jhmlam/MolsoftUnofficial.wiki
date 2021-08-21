@@ -15,6 +15,7 @@ There are various ways to open this exercise on command lines e.g. open files > 
 Assume we have opened the csv by mouse clicks; it displays in an Excel-like format. Now, we want to organise this matrix as a ICM Table to facilitate operations on this matrix.
 
 * Note that column name with space e.g. "PTH1R Position" will be renamed as "PTH1R_Position", even though we can still read the space on screen (the Excel-like display). However, the column name as recognized by ICM syntax below will NOT take in the space nor underscore, it will be t.PTH1RPosition
+** A follow-up thread on this behavior. "Max(Min)" is renamed as "Max_min_"
 
 ## Operate on Matrix t
 
