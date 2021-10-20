@@ -15,7 +15,7 @@ Assume we have opened a sdf by mouse clicks; it displays in an Excel-ready forma
 
 ## Organise a Matrix
 
-Now, we want to organise this matrix as a ICM Table to facilitate operations on this matrix.
+Now, we want to organise this matrix as a ICM Table to facilitate operations on this matrix. A table in ICM is not just a matrix. It is a table linked to buttons in the GUI, which allows users to do descriptive statistics and basic plots (e.g. Histogram, Line, Scatter) like the Microsoft Excel.
 
 
 * `sort t.Score reverse`- This [sorts](http://molsoft.com/icm/icm-commands.html#sort) column Score in descending order 
@@ -34,6 +34,16 @@ Note that column name with space e.g. "PTH1R Position" will be renamed as "PTH1R
 * `Nof(t)` - This gives the number of rows in the matrix.
 * `add column t 5.*Log(Abs(t.Score),2)+Log(Abs(t.CScore),2) index=3 name="Score2"` - This [adds](http://molsoft.com/icm/icm-commands.html#add-column) a new column called "Score2"
 * `delete t[5000: Nof(t)]` - Delete from row 5000 onwards.
+
+## Example. Energy of residues as a table
+* ``
+* `set object a_5w0p.` - set a_5w0p as the current object
+* `(a_/sep | a_tpo)` - Phosphorylated residues
+* `` - Put sum of energy at those residues as a table. 
+* `` - rename table t as the objects name
+
+
+
 
 
 # IO
