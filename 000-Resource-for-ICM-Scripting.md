@@ -36,3 +36,6 @@ These remarks usually concerns naming conventions
 > * nXXXXX stands for "number of". mnXXXXX stands for "maximum number of".
 > * http://xed.ch/h/icm.html
 > * https://www.molsoft.com/icm/icm-shell.html
+
+## GUI Reference
+* [VLS Steps](https://www.molsoft.com/gui/vls.html)
