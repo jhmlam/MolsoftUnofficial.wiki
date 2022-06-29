@@ -13,7 +13,7 @@ Note that we are still shaping the Wiki, so please bare with us.
 * Proteins, Nucleic Acids and Decorations
 * Analytical functions and Plots
 
-> Installation
+## Installation
 
 * [Licensing Problem FAQ](https://molsoft.com/~jack/gui/faq-installation.html)
 
