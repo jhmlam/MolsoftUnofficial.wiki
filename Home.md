@@ -16,10 +16,17 @@ Note that we are still shaping the Wiki, so please bare with us.
 ## Installation
 
 * [General Licensing Problem FAQ](https://molsoft.com/~jack/gui/faq-installation.html)
-* Flexible License in USC. The ICM Flexible license is available on CARC ([discovery1.usc.edu](http://discovery1.usc.edu/) and [endeavour.usc.edu](http://endeavour.usc.edu/)) and your own PC. 
+
+### Flexible License in USC
+
+The ICM Flexible license is available on CARC ([discovery1.usc.edu](http://discovery1.usc.edu/) and [endeavour.usc.edu](http://endeavour.usc.edu/)) and your own PC. 
 * * [Connect to USC VPN](https://www.carc.usc.edu/user-information/user-guides/hpc-basics/anyconnect-vpn-linux). Preliminary step for all later steps 
 * * * Connection to vpn off-campus. Use vpn.usc.edu
 * * * Connection to vpn in-campus. Use sslvpn.usc.edu. Instructions are similar to vpn.usc.edu, just change the address. 
 * * CARC. If you are using carc, login to the cluster; only discovery1 and endeavour were tested (previously it only works on these two). I would also recommend to use [Dashboard - CARC OnDemand (usc.edu)](https://ondemand.carc.usc.edu/pun/sys/dashboard) to avoid multiple trivial password typings + DUO, but both discovery1 and discovery2 may be assigned depending on the traffic in discovery1.
 * * Linux. In your .flexlmrc file it should contain the following line `MOLSOFTD_LICENSE_FILE=@10.103.39.7`. Put this at your `~/`
 * * Windows. Select Server when prompted for license. In the location field put `@10.103.39.7`
+
+### Node-locked License (for registered users only) 
+
+This is a license locked to specific computers using their MAC address. An explanation on MAC address as well as how to find it in different OS systems goes [here](https://www.cmu.edu/computing/services/endpoint/network-access/mac-address.html#:~:text=A%20MAC%20(Media%20Access%20Control,%2D63%2DC2%2D26.)! It only works if your computer is invited for registration, else skip this section as it will not work. When prompted for a license select the file and it's done.
