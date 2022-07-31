@@ -27,6 +27,6 @@ The ICM Flexible license is available on CARC ([discovery1.usc.edu](http://disco
 * * Linux. In your .flexlmrc file it should contain the following line `MOLSOFTD_LICENSE_FILE=@10.103.39.7`. Put this at your `~/`
 * * Windows. Select Server when prompted for license. In the location field put `@10.103.39.7`
 
-### Node-locked License (for registered users only) 
+### Node-locked License (for invited users only) 
 
 This is a license locked to specific computers using their MAC address. An explanation on MAC address as well as how to find it in different OS systems goes [here](https://www.cmu.edu/computing/services/endpoint/network-access/mac-address.html#:~:text=A%20MAC%20(Media%20Access%20Control,%2D63%2DC2%2D26.)! It only works if your computer is invited for registration, else skip this section as it will not work. When prompted for a license select the file and it's done.
