@@ -871,6 +871,33 @@ Similar to DataFrames in Pandas Python, ICM can iterate on Table objects to faci
 > > * Facilitate assignment of `drestraints` e.g. of a local helix `calc_short_distance_table a_//ca&a_SH/&a_/510:533 5.0` 
 
 * Residue Table `calcResTable Res( a_5w0pNoT506End.PTH1R ) a_NULL./`
+```
+
+
+# This is copied from my7sk2_LOG.htm
+#a_my7sk2_rec.a/^G59:^N66,^F98,^L136,^Y140,^F294:^L298,^L300:^G307,^V323,^N327,^S396,^C399:^T400,^G403
+
+
+
+
+# Make a table of nearby residues
+calcResTable  a_my7sk2_rec.a/^G59:^N66,^F98,^L136,^Y140,^F294:^L298,^L300:^G307,^V323,^N327,^S396,^C399:^T400,^G403 a_NULL./ 
+
+# Loop over that table 
+n_res = Nof(Res_my7sk2_rec)
+for i=1, n_res
+    as_graph = $Res_my7sk2_rec.name[i]
+    #ssss_resname = String($Res_my7sk2_rec.type[i])
+    #ssss_resid = String($Res_my7sk2_rec.ires[i])
+    ssss_short = String($Res_my7sk2_rec.name[i])
+    ssss_short_split = Split(ssss_short, "^")[2]
+    scanCalcHitListProperty "minitable" "Min(Min(Distance(Xyz(Sphere(as_graph a_//!h*,vt* 20.)) Xyz(as_graph))))" "DistMin_"+ssss_short_split 
+endfor
+
+```
+
+
+
 
 * Internal coordinate
 > * `s_out = "IC_" + Name( a_ )[1] `
