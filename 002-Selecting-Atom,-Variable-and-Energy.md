@@ -60,6 +60,11 @@ Simple command to renumber residues of a chain. Unlike other softwares where res
 
 ### Atom Name / Coordinates
 
+### Resname
+`a_/cys` - all cysteine
+
+### Select on screen
+`as_graph = a_`
 
 # Variable
 ## General Syntax
@@ -80,3 +85,5 @@ These can be done as free or possible variables e.g. `v_B` or `V_B`
 * A list of possible energy terms can be viewed by mouse clicking `MolMechanics > EnergyTerms...`
 * Printing energy breakdown `show energy`
 * Weighing different energy terms by global `dcWeight = 2000.0`
+
+
