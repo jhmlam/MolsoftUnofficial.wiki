@@ -53,3 +53,119 @@ After optimisation under artificial constraints, regularisation is recommended t
 `run_bg s_strRes String( Obj( Mol(as_graph) )[1] ) "a_" `
 `else `
 `regul Mol(as_graph) "nter" "cooh" yes yes`
+
+
+
+### Disulphide Bridge
+
+A modified macro
+
+```
+
+## Modified macro to accomodate 7.22 angstrom CA distance
+macro scanCysBridgesMOD auto  rs_1 rs_2 ( a_NULL./ )
+HELP="  Scan pairs of residues in two input residue selections that can be replaced by Cysteines forming\n  a disulfide bridge. If the second argument is empty it is assumed equal to the first selection. The procedure returns a table called CysBridges with possible pairs sorted by the strain associated with the bridge.\n"
+  l_commands = no
+  rs_1 = Res(rs_1)
+  if(Nof(rs_2)==0) rs_2 = rs_1
+  rs_2 = Res(rs_2)
+  rs_ = rs_1 | rs_2
+  rena1  = Name(rs_1 full)
+  rena2  = Name(rs_2 full)
+  rena12 = Name( rs_ full )
+  nob = Nof(Obj(rs_))
+  if(nob >1) return error " Error_scanCysBridges> Selections in two different objects. Define two selections in the same object"
+  if(nob==0) return error " Error_scanCysBridges> empty selection"
+  if( Nof(rs_ & a_tmpss,tmpsss. )> 0 ) return error " Error_scanCysBridges> can not use selection in temporary objects (a_tmpss*.) "
+  delete a_tmpss,tmpsss.
+  delete CysBridges l_warn = no
+  os = Obj(rs_ )[1]
+  rs_ = rs_ & os & a_*.A
+  copy os "tmpss" delete strip
+  delete a_tmpss. & !Sphere( rs_ a_tmpss. 0.001 )
+  convert a_tmpss. name="tmpss"
+  make distance rs_1 & a_*.//ca rs_2 & a_*.//ca 7.5 name="tmdist"
+  CysBridges = Table( tmdist distance )
+  add column CysBridges Replace(CysBridges.atom1,"/ca","") name={"A"} index=1
+  add column CysBridges Replace(CysBridges.atom2,"/ca","") name={"B"} index=2
+  delete CysBridges.atom1 CysBridges.atom2 CysBridges.color CysBridges.label
+  for ipa = 1,Nof(CysBridges)
+    if( Nof( Select( $CysBridges.A[ipa] margin 1 ) & Select ( $CysBridges.B[ipa] margin 1)) > 0  ) then
+      CysBridges.dist[ipa] = 999.
+    endif
+  endfor
+  delete CysBridges.dist > 7.5
+ npa = Nof(CysBridges)
+  add column CysBridges Rarray(npa) Rarray(npa) Rarray(npa) Rarray(npa) Rarray(npa) name={"Energy","SStorsion","SSbondlen","CSCangle1","CSCangle2"}
+  delete disulfide bond a_tmpss.
+  for ipa = 1,Nof(CysBridges)
+    copy a_tmpss. "tmpsss" delete l_info=no
+    set object a_tmpsss.  l_info=no
+    res1 = "a_tmpsss."+Field(CysBridges.A[ipa],2,".")
+    res2 = "a_tmpsss."+Field(CysBridges.B[ipa],2,".")
+    modify $res1 | $res2 "cys" l_warn = no l_info=no
+    make ssbond $res1 & a_tmpsss.//sg $res2 & a_tmpsss.//sg
+    minimize v_/cys*/x* & ( $res1 | $res2 )  "ss,to,vw,14" l_showMinSteps = no l_info=no
+    CysBridges.Energy[ipa]    = Energy("ss,to")
+    CysBridges.SStorsion[ipa] = Torsion( ( $res1 & a_tmpsss.//cb,sg ) | ( $res2 & a_tmpsss.//cb,sg )  )
+    CysBridges.SSbondlen[ipa] = Distance( ( $res1 & a_tmpsss.//sg ) ( $res2 & a_tmpsss.//sg ) )
+    CysBridges.CSCangle1[ipa] = Angle(  $res1 & a_tmpsss.//cb  $res1 & a_tmpsss.//sg  $res2 & a_tmpsss.//sg )
+    CysBridges.CSCangle2[ipa] = Angle(  $res1 & a_tmpsss.//sg  $res2 & a_tmpsss.//sg  $res2 & a_tmpsss.//cb )
+    delete a_tmpsss.  l_info=no
+  endfor
+  l_info=no
+  sort CysBridges.Energy
+  delete CysBridges.Energy > 0.
+  rename CysBridges.dist "Ca_dist"
+  set format CysBridges.Energy    "%.1f" color="rainbow='#AAAAFF/#AAFFAA/#FF8888,0.:-10.,pinwheel'"
+  set format CysBridges.CSCangle1 "%.0f" color="rainbow='#FF8888/#AAFFAA/#AAAAFF/#AAFFAA/#FF8888,83.:123.,pinwheel'"
+  set format CysBridges.CSCangle2 "%.0f" color="rainbow='#FF8888/#AAFFAA/#AAAAFF/#AAFFAA/#FF8888,83.:123.,pinwheel'"
+  set format CysBridges.SStorsion "%.0f" color="rainbow='#FF8888/#FFFFFF/#AAAAFF/#FFFFFF/#FF8888/#FFFFFF/#AAAAFF/#FFFFFF/#FF8888,-180.:180.,pinwheel'"
+  add header CysBridges name="doubleClick" "as_out= $%@.A[%#] | $%@.B[%#] ; display ribbon Mol(as_out); display xstick residue label as_out; center as_out margin = 5."
+  delete a_tmpss.
+  keep CysBridges
+endmacro
+
+
+
+## Open File
+openFile "3UZA_Grafted_Pymol.pdb"
+convertObject a_3UZA_Grafted_Pymol. 1==1 yes yes yes yes yes no ""+( 1==2 ? "water=tight ":"" )+( no ? "tautomer ":"" ) 
+
+## Get all possible cysteines
+as_graph = a_/cys
+scanCysBridgesMOD Res( as_graph ) as2_graph 
+
+
+## Make disulphide if any missing 
+numrow  = Nof(CysBridges)
+i = 0
+if (numrow > 0) then
+    for i = 1 , numrow 
+        make ssbond $CysBridges.A[i] $CysBridges.B[i]
+    endfor
+endif
+
+## Regularize
+if no then 
+    s_out = "l_info=no\nregul " + String( Mol(a_*.//DD) ) + " '" + "" + "' '" + "" + "' " + String( yes ) + " yes\n" 
+    fixQuotes( s_out ) 
+    run_bg s_strRes String( Obj( Mol(a_*.//DD) )[1] ) "a_" 
+else 
+    regul Mol(a_*.//DD) "" "" yes yes
+    
+endif
+
+
+## Save the structure
+
+write pdb a_3UZA_Grafted_Pymol_reg. "/home/homingla/MessLab/Project-InchingMD/Wiki-CaseStudyIcmRefinement/AA2AR/3UZA_Grafted_Pymol_reg.pdb"
+
+s_out = "/home/homingla/MessLab/Project-InchingMD/Wiki-CaseStudyIcmRefinement/AA2AR/3UZA_Grafted_Pymol" 
+writeProject s_out s_currentProject!="" 
+
+
+## Quit
+quit
+
+```
