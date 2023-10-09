@@ -14,11 +14,12 @@ Note that we are still shaping the Wiki, so please bare with us.
 * Analytical functions and Plots
 
 
-## CARC-on-demand
-* * [Connect to USC VPN](https://www.carc.usc.edu/user-information/user-guides/hpc-basics/anyconnect-vpn-linux). Preliminary step for all later steps 
+## CARC Access and CARC on demand
+* * [Connect to USC VPN](https://www.carc.usc.edu/user-information/user-guides/hpc-basics/anyconnect-vpn-setup). Preliminary step for all later steps 
 * * * Connection to vpn off-campus. Use vpn.usc.edu
 * * * Connection to vpn in-campus. Use sslvpn.usc.edu. Instructions are similar to vpn.usc.edu, just change the address. 
 * * Use [Dashboard - CARC OnDemand (usc.edu)](https://ondemand.carc.usc.edu/pun/sys/dashboard) to avoid multiple trivial password typings + DUO, but both discovery1 and discovery2 may be assigned depending on the traffic in discovery1.
+* * Some useful pages [Here](https://www.carc.usc.edu/user-information/accounts), [Here](https://www.carc.usc.edu/user-information/user-guides/hpc-basics/running-jobs)
 
 ## ICM Licensing
 
