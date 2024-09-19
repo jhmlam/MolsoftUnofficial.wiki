@@ -44,16 +44,47 @@ Note that column name with space e.g. "PTH1R Position" will be renamed as "PTH1R
 * `` - Put sum of energy at those residues as a table. 
 * `` - rename table t as the objects name
 
-## Example. Iterating on the table.
+## Example. Iterating on a chemical table in GUI.
 
 Just a for loop. I copied `t7sk2Un20230907Hits` to `PREVIOUSTABLE` with two columns `Purchased` and `RaviRound01`
 ```
 PREVIOUSTABLE=t7sk2Un20230907Hits
 for i = 1, Nof(PREVIOUSTABLE)
-   print "ICM-shell proudly announces that i=", i, PREVIOUSTABLE.Purchased[i] , PREVIOUSTABLE.RaviRound01[i]
    
+  if (PREVIOUSTABLE.Purchased[i]==0) then
+       continue
+  endif 
+  if (PREVIOUSTABLE.RaviRound01[i]==0) then
+       continue
+  endif
 
-endfor  
+	print "ICM-shell proudly announces that i=", i, PREVIOUSTABLE.Purchased[i] , PREVIOUSTABLE.RaviRound01[i]
+
+  # record ix
+  iiixxx=PREVIOUSTABLE.IX[i]
+
+
+	# click on the table and get a  new moleucle
+  dsChemTemp_new "PREVIOUSTABLE" i yes
+
+	# select the current mol 
+  as_graph=a_
+  
+  # convert to icm object
+  as2_out = Obj( a_. & a_!ICM. )
+  convert3Dto3D as2_out no yes yes
+
+	# select the current mol 
+  as_graph=a_
+
+
+	#delete tmp
+  delete a_tmp.
+
+  # scan hit list for apf
+  scanCalcHitListProperty "tmp_table" "macro scanEvalAPFsimil" "APFi" 
+endfor 
+ 
 
 ```
 
