@@ -48,6 +48,7 @@ Note that column name with space e.g. "PTH1R Position" will be renamed as "PTH1R
 
 Just a for loop. I copied `t7sk2Un20230907Hits` to `PREVIOUSTABLE` with two columns `Purchased` and `RaviRound01`
 ```
+autoSavePeriod=0
 PREVIOUSTABLE=t7sk2Un20230907Hits
 for i = 1, Nof(PREVIOUSTABLE)
    
@@ -84,8 +85,13 @@ for i = 1, Nof(PREVIOUSTABLE)
   # scan hit list for apf
   APFi="APF"+String(iiixxx)
 
+
+  add column tmp_table Rarray(Nof(tmp_table),0.) index=2 name=APFi delete comment="make real column"  
   scanCalcHitListProperty "tmp_table" "macro scanEvalAPFsimil" APFi
+
+  print "Done", APFi
 endfor 
+
 
 
 ```
