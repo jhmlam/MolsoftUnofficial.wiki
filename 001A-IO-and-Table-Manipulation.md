@@ -44,8 +44,18 @@ Note that column name with space e.g. "PTH1R Position" will be renamed as "PTH1R
 * `` - Put sum of energy at those residues as a table. 
 * `` - rename table t as the objects name
 
+## Example. Iterating on the table.
 
+Just a for loop. I copied `t7sk2Un20230907Hits` to `PREVIOUSTABLE` with two columns `Purchased` and `RaviRound01`
+```
+PREVIOUSTABLE=t7sk2Un20230907Hits
+for i = 1, Nof(PREVIOUSTABLE)
+   print "ICM-shell proudly announces that i=", i, PREVIOUSTABLE.Purchased[i] , PREVIOUSTABLE.RaviRound01[i]
+   
 
+endfor  
+
+```
 
 
 # IO
