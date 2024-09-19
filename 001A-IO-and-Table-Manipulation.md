@@ -82,9 +82,11 @@ for i = 1, Nof(PREVIOUSTABLE)
   delete a_tmp.
 
   # scan hit list for apf
-  scanCalcHitListProperty "tmp_table" "macro scanEvalAPFsimil" "APFi" 
+  APFi="APF"+String(iiixxx)
+
+  scanCalcHitListProperty "tmp_table" "macro scanEvalAPFsimil" APFi
 endfor 
- 
+
 
 ```
 
