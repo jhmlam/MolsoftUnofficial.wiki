@@ -50,7 +50,7 @@ Just a for loop. I copied `t7sk2Un20230907Hits` to `PREVIOUSTABLE` with two colu
 ```
 GUI.autoSave="off"
 PREVIOUSTABLE=t7sk2Un20230907Hits
-for i = 1, Nof(PREVIOUSTABLE
+for i = 1, Nof(PREVIOUSTABLE)
    
   if (PREVIOUSTABLE.Purchased[i]==0) then
        continue
