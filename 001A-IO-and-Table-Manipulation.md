@@ -48,7 +48,7 @@ Note that column name with space e.g. "PTH1R Position" will be renamed as "PTH1R
 
 Just a for loop. I copied `t7sk2Un20230907Hits` to `PREVIOUSTABLE` with two columns `Purchased` and `RaviRound01`
 ```
-autoSavePeriod=0
+GUI.autoSave="off"
 PREVIOUSTABLE=t7sk2Un20230907Hits
 for i = 1, Nof(PREVIOUSTABLE)
    
@@ -87,12 +87,14 @@ for i = 1, Nof(PREVIOUSTABLE)
 
 
   add column tmp_table Rarray(Nof(tmp_table),0.) index=2 name=APFi delete comment="make real column"  
-  scanCalcHitListProperty "tmp_table" "macro scanEvalAPFsimil" APFi
+  #scanCalcHitListProperty "tmp_table" "macro scanEvalAPFsimil" APFi
+  delete a_
+  #s_out = "/mnt/data0/homingla/MessLab/Project-GAT1Vsynthes/20240715/Postprocessing/my7sk2o/run/processing_files/my7sk2o_my7sk2o_2comp_final_energy.icb"
+  #writeProject s_out s_currentProject!=""
 
   print "Done", APFi
+
 endfor 
-
-
 
 ```
 
