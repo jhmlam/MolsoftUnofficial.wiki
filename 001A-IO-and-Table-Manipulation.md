@@ -83,20 +83,21 @@ for i = 1, Nof(PREVIOUSTABLE)
   delete a_tmp.
 
   # scan hit list for apf
-  APFi="APF_"+String(briid)
+  APFi="APF_"+String(5,0,briid)
 
 
   add column tmp_table Rarray(Nof(tmp_table),0.) index=2 name=APFi delete comment="make real column"  
   scanCalcHitListProperty "tmp_table" "macro scanEvalAPFsimil" APFi
 
-  delete a_.m
+
+
   s_out = "/mnt/data0/homingla/MessLab/Project-GAT1Vsynthes/20240715/Postprocessing/my7sk2o/run/processing_files/my7sk2o_my7sk2o_2comp_final_energy.icb"
   writeProject s_out s_currentProject!=""
 
-  print "Done", APFi
+  print "Done", APFi, briid
 
 endfor 
-
+delete a_.m
 
 ```
 
