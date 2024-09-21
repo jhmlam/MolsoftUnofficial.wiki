@@ -50,7 +50,7 @@ Just a for loop. I copied `t7sk2Un20230907Hits` to `PREVIOUSTABLE` with two colu
 ```
 GUI.autoSave="off"
 PREVIOUSTABLE=t7sk2Un20230907Hits
-for i = 1, Nof(PREVIOUSTABLE)
+for i = 1, Nof(PREVIOUSTABLE
    
   if (PREVIOUSTABLE.Purchased[i]==0) then
        continue
@@ -63,7 +63,7 @@ for i = 1, Nof(PREVIOUSTABLE)
 
   # record ix
   iiixxx=PREVIOUSTABLE.IX[i]
-
+  briid=PREVIOUSTABLE.BRI_ID[i]
 
 	# click on the table and get a  new moleucle
   dsChemTemp_new "PREVIOUSTABLE" i yes
@@ -83,18 +83,20 @@ for i = 1, Nof(PREVIOUSTABLE)
   delete a_tmp.
 
   # scan hit list for apf
-  APFi="APF"+String(iiixxx)
+  APFi="APF_"+String(briid)
 
 
   add column tmp_table Rarray(Nof(tmp_table),0.) index=2 name=APFi delete comment="make real column"  
-  #scanCalcHitListProperty "tmp_table" "macro scanEvalAPFsimil" APFi
-  delete a_
-  #s_out = "/mnt/data0/homingla/MessLab/Project-GAT1Vsynthes/20240715/Postprocessing/my7sk2o/run/processing_files/my7sk2o_my7sk2o_2comp_final_energy.icb"
-  #writeProject s_out s_currentProject!=""
+  scanCalcHitListProperty "tmp_table" "macro scanEvalAPFsimil" APFi
+
+  delete a_.m
+  s_out = "/mnt/data0/homingla/MessLab/Project-GAT1Vsynthes/20240715/Postprocessing/my7sk2o/run/processing_files/my7sk2o_my7sk2o_2comp_final_energy.icb"
+  writeProject s_out s_currentProject!=""
 
   print "Done", APFi
 
 endfor 
+
 
 ```
 
