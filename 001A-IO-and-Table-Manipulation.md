@@ -155,6 +155,12 @@ for i = 1, Nof(PREVIOUSTABLE)
   delete extracted_apf_candidate
 endfor
 
+
+
+# Remove duplicate
+find table extracted_apf select index = Index( extracted_apf.mol exact ) 
+delete extracted_apf[I_out]
+
 ```
 
 # IO
