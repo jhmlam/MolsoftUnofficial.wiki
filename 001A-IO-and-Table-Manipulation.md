@@ -100,7 +100,46 @@ endfor
 delete a_.m
 
 ```
+### Extracting
+```
+# Extracted_APF_21163 = tmp_table[Index(tmp_table.APF_21163 < -100)]
 
+GUI.autoSave="off"
+
+iiii_new=0
+PREVIOUSTABLE=t7sk2Un20230907Hits
+for i = 1, Nof(PREVIOUSTABLE)
+   
+  if (PREVIOUSTABLE.Purchased[i]==0) then
+       continue
+  endif 
+  if (PREVIOUSTABLE.RaviRound01[i]==0) then
+       continue
+  endif
+
+	print "ICM-shell proudly announces that i=", i, PREVIOUSTABLE.Purchased[i] , PREVIOUSTABLE.RaviRound01[i]
+
+  # record ix
+  iiixxx=PREVIOUSTABLE.IX[i]
+  briid=PREVIOUSTABLE.BRI_ID[i]
+
+  # scan hit list for apf
+  APFi="APF_"+String(5,0,briid)
+  
+  newnametable="Extracted_"+APFi
+  if iiii_new==0
+  then
+  extracted_apf = tmp_table[Index(tmp_table.$APFi < -100)]
+  #rename extracted_table Name(Name(newnametable simple),unique)
+  iiii_new=1
+  else
+  add extracted_apf tmp_table[Index(tmp_table.$APFi < -100)]
+  endif
+  
+
+endfor
+
+```
 
 # IO
 ## File Opening
