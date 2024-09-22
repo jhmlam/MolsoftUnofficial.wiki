@@ -120,9 +120,10 @@ for i = 1, Nof(PREVIOUSTABLE)
   if (PREVIOUSTABLE.Purchased[i]==0) then
        continue
   endif 
-  if (PREVIOUSTABLE.RaviRound01[i]==0) then
+  if (PREVIOUSTABLE.RaviRound01Percent[i] < 0.15) then
        continue
   endif
+
 
 	print "ICM-shell proudly announces that i=", i, PREVIOUSTABLE.Purchased[i] , PREVIOUSTABLE.RaviRound01[i]
 
@@ -133,17 +134,25 @@ for i = 1, Nof(PREVIOUSTABLE)
   # scan hit list for apf
   APFi="APF_"+String(5,0,briid)
   
+
+  extracted_apf_candidate = tmp_table[Index(tmp_table.$APFi < -100)]
+  if (Nof(extracted_apf_candidate)<100) then
+    sort tmp_table.$APFi
+    extracted_apf_candidate = tmp_table[1:100]
+  endif
+
+
+
   newnametable="Extracted_"+APFi
-  if iiii_new==0
-  then
-  extracted_apf = tmp_table[Index(tmp_table.$APFi < -100)]
-  #rename extracted_table Name(Name(newnametable simple),unique)
-  iiii_new=1
+  if (iiii_new==0) then
+    extracted_apf = extracted_apf_candidate
+    #rename extracted_table Name(Name(newnametable simple),unique)
+    iiii_new=1
   else
-  add extracted_apf tmp_table[Index(tmp_table.$APFi < -100)]
+    add extracted_apf extracted_apf_candidate
   endif
   
-
+  delete extracted_apf_candidate
 endfor
 
 ```
