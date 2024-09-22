@@ -111,18 +111,18 @@ delete a_.m
 ```
 # Extracted_APF_21163 = tmp_table[Index(tmp_table.APF_21163 < -100)]
 
+  
 GUI.autoSave="off"
-
-iiii_new=0
 PREVIOUSTABLE=t7sk2Un20230907Hits
+
+# Get a new column
+add column PREVIOUSTABLE Rarray(Nof(PREVIOUSTABLE),0.) index=2 name="NofClash" delete comment="make real column"  
+add column PREVIOUSTABLE Rarray(Nof(PREVIOUSTABLE),0.) index=2 name="NofHbond" delete comment="make real column"  
+
 for i = 1, Nof(PREVIOUSTABLE)
    
-  if (PREVIOUSTABLE.Purchased[i]==0) then
-       continue
-  endif 
-  if (PREVIOUSTABLE.RaviRound01Percent[i] < 0.15) then
-       continue
-  endif
+
+
 
 
 	print "ICM-shell proudly announces that i=", i, PREVIOUSTABLE.Purchased[i] , PREVIOUSTABLE.RaviRound01[i]
@@ -131,35 +131,38 @@ for i = 1, Nof(PREVIOUSTABLE)
   iiixxx=PREVIOUSTABLE.IX[i]
   briid=PREVIOUSTABLE.BRI_ID[i]
 
-  # scan hit list for apf
-  APFi="APF_"+String(5,0,briid)
+	# click on the table and get a  new moleucle
+  dsChemTemp_new "PREVIOUSTABLE" i yes
+
+	# select the current mol 
+  as_graph=a_
   
+  # convert to icm object
+  as2_out = Obj( a_. & a_!ICM. )
+  convert3Dto3D as2_out no yes yes
 
-  extracted_apf_candidate = tmp_table[Index(tmp_table.$APFi < -100)]
-  if (Nof(extracted_apf_candidate)<100) then
-    sort tmp_table.$APFi
-    extracted_apf_candidate = tmp_table[1:100]
-  endif
+	# select the current mol 
+  as_graph=a_
 
 
-
-  newnametable="Extracted_"+APFi
-  if (iiii_new==0) then
-    extracted_apf = extracted_apf_candidate
-    #rename extracted_table Name(Name(newnametable simple),unique)
-    iiii_new=1
-  else
-    add extracted_apf extracted_apf_candidate
-  endif
+	#delete tmp
+  delete a_tmp.
+  move a_.m a_my7sk2o_rec.
   
-  delete extracted_apf_candidate
+  #add column tmp_table Rarray(Nof(tmp_table),0.) index=2 name=APFi delete comment="make real column"  #
+  #scanCalcHitListProperty "tmp_table" "macro scanEvalAPFsimil" APFi
+  show clash mute a_my7sk2o_rec. a_.m
+  PREVIOUSTABLE.NofClash[i] = Real(i_out)
+
+  show hbond mute a_my7sk2o_rec. a_.m
+  PREVIOUSTABLE.NofHbond[i] = Real(i_out)
+
+	#delete tmp
+  delete a_tmp.
+  delete a_.m
+
 endfor
 
-
-
-# Remove duplicate
-find table extracted_apf select index = Index( extracted_apf.mol exact ) 
-delete extracted_apf[I_out]
 
 ```
 
