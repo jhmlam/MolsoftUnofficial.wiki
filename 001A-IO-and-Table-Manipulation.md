@@ -55,9 +55,14 @@ for i = 1, Nof(PREVIOUSTABLE)
   if (PREVIOUSTABLE.Purchased[i]==0) then
        continue
   endif 
-  if (PREVIOUSTABLE.RaviRound01[i]==0) then
+  #if (PREVIOUSTABLE.RaviRound01[i]==0) then
+  #     continue
+  #endif
+  if (PREVIOUSTABLE.RaviRound01Percent[i] < 0.15) then
        continue
   endif
+
+
 
 	print "ICM-shell proudly announces that i=", i, PREVIOUSTABLE.Purchased[i] , PREVIOUSTABLE.RaviRound01[i]
 
@@ -89,7 +94,8 @@ for i = 1, Nof(PREVIOUSTABLE)
   add column tmp_table Rarray(Nof(tmp_table),0.) index=2 name=APFi delete comment="make real column"  
   scanCalcHitListProperty "tmp_table" "macro scanEvalAPFsimil" APFi
 
-
+	#delete tmp
+  delete a_tmp.
 
   s_out = "/mnt/data0/homingla/MessLab/Project-GAT1Vsynthes/20240715/Postprocessing/my7sk2o/run/processing_files/my7sk2o_my7sk2o_2comp_final_energy.icb"
   writeProject s_out s_currentProject!=""
@@ -98,6 +104,7 @@ for i = 1, Nof(PREVIOUSTABLE)
 
 endfor 
 delete a_.m
+
 
 ```
 ### Extracting
