@@ -36,6 +36,70 @@ You can download the ICM-Pro from Molsoft [here](https://www.molsoft.com/support
 
 This is a license locked to specific computers using their MAC address. An explanation on MAC address as well as how to find it in different OS systems goes [here](https://www.cmu.edu/computing/services/endpoint/network-access/mac-address.html#:~:text=A%20MAC%20(Media%20Access%20Control,%2D63%2DC2%2D26.)! It only works if your computer is invited for registration, else skip this section as it will not work. When prompted for a license select the file and it's done.
 
+
+### Remark on Installation
+
+After it is installed it prints the following message; read each line and follow the instructions from there.
+
+```
+------------------------------------------------------------------------------------
+The package icm-3.9-3a installed.
+------------------------------------------------------------------------------------
+
+/tmp/selfgz17554
+Set environment variable by adding the following lines to your ~/.cshrc file
+  setenv ICMHOME "/home/nazarova/icm-3.9-3a//"
+or
+  set ICMHOME="/home/nazarova/icm-3.9-3a//"; export ICMHOME;
+depending on your shell
+
+****************  A T T E N T I O N  ******************
+  PRODUCTS  ICM-Browser-Pro,  ICM-Bio  and ICM-Pro
+  REQUIRE A COMMERCIAL LICENSE KEY. TO GET THE KEY SEND
+  TWO LINES BELOW TO [info@molsoft.com](mailto:info@molsoft.com)
+ 
+
+"Spacibo no niet spacibo" is your hostid.
+# ICM version 3.9-3a/Lin-iX86-64bit/g6.5/Release/HardwareGL/Gui263940/WebKit/Cuda/Video/FlexLM/LMX/OpenMP/SSE2. Nov  8 2022 19:04.
+# Email the previous line to [info@molsoft.com](mailto:info@molsoft.com),
+# ask for a license and store it in the 'license.dat' file
+
+3910867215 is your molcart hostid
+
+  save your license obtained from Molsoft LLC into the
+  file /home/nazarova/icm-3.9-3a//license.dat.
+
+  1. set up the system variable $MOLSOFTD_LICENSE_FILE
+  with the command
+    setenv MOLSOFTD_LICENSE_FILE /home/nazarova/icm-3.9-3a//license.dat
+  or
+    set MOLSOFTD_LICENSE_FILE=/home/nazarova/icm-3.9-3a//license.dat;
+    export MOLSOFTD_LICENSE_FILE;
+  depending on your shell.
+
+  2. make sure you specified it correctly.
+     e.g. cat $MOLSOFTD_LICENSE_FILE
+
+  3. set permissions so that everyone can read the file
+     e.g. chmod a+r $MOLSOFTD_LICENSE_FILE
+
+  If you have problems with installation take a look to
+  the installation instructions at
+  [www.molsoft.com/support](https://urldefense.com/v3/__http://www.molsoft.com/support__;!!LIr3w8kk_Xxm!qzaC8AIbTNiMyZV-fqteMlbRcucUkXWr-10dOxCfCWrsAoP-K6Zoe3pz3BkYV45CDZKbYb0_HD3bEhyW9Q$) another one time.  Check our
+  FAQ at [www.molsoft.com/support](https://urldefense.com/v3/__http://www.molsoft.com/support__;!!LIr3w8kk_Xxm!qzaC8AIbTNiMyZV-fqteMlbRcucUkXWr-10dOxCfCWrsAoP-K6Zoe3pz3BkYV45CDZKbYb0_HD3bEhyW9Q$) if somebody already
+  had the same problem.  Also your questions or
+  suggestions are welcome at [support@molsoft.com](mailto:support@molsoft.com)
+
+  To start ICM type in your terminal:
+   
+    /home/nazarova/icm-3.9-3a//icm -g
+
+  or (for 64 bit system)
+
+    /home/nazarova/icm-3.9-3a//icm64 -g
+```
+
+
 ### FAQ
 
 * [General Licensing Problem FAQ](https://molsoft.com/~jack/gui/faq-installation.html)
