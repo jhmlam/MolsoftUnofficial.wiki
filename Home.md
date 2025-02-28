@@ -102,4 +102,4 @@ depending on your shell
 
 ### FAQ
 
-* [General Licensing Problem FAQ](https://molsoft.com/~jack/gui/faq-installation.html)
+* [General Licensing Problem FAQ](https://www.molsoft.com/gui/faq-installation.html)
