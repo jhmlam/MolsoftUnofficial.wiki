@@ -25,7 +25,7 @@ Note that we are still shaping the Wiki, so please bare with us.
 
 ### Flexible License in USC
 You can download the ICM-Pro from Molsoft [here](https://www.molsoft.com/support/account/newLogin.cgi?backurl=%2F%73%75%70%70%6F%72%74%2F%66%70%61%67%65%2E%63%67%69). The ICM Flexible license is available on CARC ([discovery1.usc.edu](http://discovery1.usc.edu/) and [endeavour.usc.edu](http://endeavour.usc.edu/)) and your own PC. 
-* * [Connect to USC VPN](https://www.carc.usc.edu/user-information/user-guides/hpc-basics/anyconnect-vpn-linux). Preliminary step for all later steps 
+* * [Connect to USC VPN](https://www.carc.usc.edu/user-guides/quick-start-guides/anyconnect-vpn-setup). Preliminary step for all later steps 
 * * * Connection to vpn off-campus. Use vpn.usc.edu
 * * * Connection to vpn in-campus. Use sslvpn.usc.edu. Instructions are similar to vpn.usc.edu, just change the address. 
 * * CARC. If you are using carc, login to the cluster; only discovery1 and endeavour were tested (previously it only works on these two). I would also recommend to use [Dashboard - CARC OnDemand (usc.edu)](https://ondemand.carc.usc.edu/pun/sys/dashboard) to avoid multiple trivial password typings + DUO, but both discovery1 and discovery2 may be assigned depending on the traffic in discovery1.
